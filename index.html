@@ -1,1 +1,163 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>John Cooper | Websites for local businesses</title></head><body style="font:17px/1.6 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px"><h1>John Cooper</h1><p>Fast, phone-friendly websites for local service businesses in Middle Tennessee, with quote forms that send leads straight to your phone.</p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>John Cooper | Websites and design for local businesses</title>
+<meta name="description" content="Fast, phone-friendly websites, logos, and business cards for local businesses in Middle Tennessee. Free sample first.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%2312302f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f2c230'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Schibsted Grotesk"; src: url("fonts/schibsted.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+  @font-face { font-family: "Archivo"; src: url("fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+  :root {
+    --ink: #12302f;
+    --muted: #46605d;
+    --paper: #ffffff;
+    --mist: #eef3f1;
+    --line: #d6dfdc;
+    --signal: #f2c230;
+    --wide: 1140px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scrollbar-color: var(--ink) transparent; }
+  body { margin: 0; font: 400 18px/1.6 "Schibsted Grotesk", system-ui, sans-serif; color: var(--ink); background: var(--paper); caret-color: var(--ink); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--signal); color: var(--ink); }
+  a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3 { margin: 0; letter-spacing: -.025em; text-wrap: balance; }
+  h2 { font-size: clamp(30px, 4vw, 46px); font-weight: 800; line-height: 1.05; }
+  .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 28px; }
+  section { padding-block: 104px; }
+  .intro { color: var(--muted); max-width: 52ch; margin: 16px 0 0; }
+
+  .btn { display: inline-flex; align-items: center; font: inherit; font-weight: 750; font-size: 17px; line-height: 1; padding: 16px 24px; border-radius: 999px; background: var(--signal); color: var(--ink); text-decoration: none; border: 2px solid var(--signal); transition: background-color .15s ease; }
+  .btn:hover { background: color-mix(in oklab, var(--signal) 82%, #000); border-color: transparent; }
+
+  header .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: 22px; }
+  .name { font-weight: 800; font-size: 20px; letter-spacing: -.02em; text-decoration: none; }
+  header nav { display: flex; gap: 28px; font-size: 16px; font-weight: 600; }
+  header nav a { text-decoration: none; }
+  header nav a:hover { text-decoration: underline; }
+
+  .hero { padding-block: 56px 0; }
+  .hero h1 { font-size: clamp(44px, 7.4vw, 96px); font-weight: 850; line-height: .95; letter-spacing: -.04em; max-width: 12ch; }
+  .hero .intro { font-size: 21px; margin-top: 28px; }
+  .hero .btn { margin-top: 36px; }
+  .phones { list-style: none; margin: 72px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; align-items: start; }
+  .phones li:nth-child(2) { margin-top: 64px; }
+  .phones li:nth-child(3) { margin-top: 128px; }
+  .phones img { display: block; width: 100%; height: auto; border: 10px solid var(--ink); border-radius: 36px; box-shadow: 0 24px 48px -20px rgba(18,48,47,.45); background: var(--mist); }
+  .phones a { display: block; border-radius: 36px; transition: transform .25s cubic-bezier(.16,1,.3,1); }
+  .phones a:hover { transform: translateY(-6px); }
+  .phones h3 { font-size: 20px; font-weight: 750; margin-top: 22px; }
+  .phones h3 a { text-decoration: none; }
+  .phones h3 a:hover { text-decoration: underline; }
+  .phones p { margin: 2px 0 0; color: var(--muted); font-size: 16px; }
+  .note { color: var(--muted); font-size: 15px; margin: 48px 0 0; }
+
+  .brand { background: var(--mist); }
+  .brand ul { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .brand li { display: grid; grid-template-columns: 1fr 64px; gap: 16px; align-items: end; }
+  .cardwrap { grid-column: 1 / -1; }
+  .card { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 18px rgba(18,48,47,.22)); }
+  .card .cn { font: 800 21px "Archivo", sans-serif; font-stretch: 112%; letter-spacing: -.01em; }
+  .card .ct { font: 500 12.5px "Archivo", sans-serif; }
+  .card .cp { font: 700 12.5px "Archivo", sans-serif; }
+  .avatar { width: 64px; height: 64px; grid-column: 2; grid-row: 2; }
+  .brand li p { grid-row: 2; margin: 0; font-weight: 700; font-size: 16px; align-self: center; }
+
+  .services ul { list-style: none; margin: 48px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+  .services li { display: grid; grid-template-columns: 280px 1fr auto; gap: 8px 40px; padding: 26px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .services h3 { font-size: 22px; font-weight: 750; }
+  .services li p { margin: 0; color: var(--muted); max-width: 56ch; }
+  .services li span { font-weight: 800; font-size: 20px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .how { background: var(--ink); color: #e6eeec; }
+  .how h2 { color: #fff; }
+  .how ol { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; counter-reset: s; }
+  .how li { counter-increment: s; border-top: 2px solid var(--signal); padding-top: 22px; }
+  .how li::before { content: counter(s); display: block; font-weight: 850; font-size: 22px; color: var(--signal); margin-bottom: 10px; }
+  .how h3 { color: #fff; font-size: 23px; font-weight: 750; margin-bottom: 8px; }
+  .how p { margin: 0; max-width: 34ch; }
+
+  .contact h2 { max-width: 16ch; }
+  .contact .btn { margin-top: 32px; }
+  .mail { color: var(--muted); margin: 16px 0 0; }
+
+  footer { border-top: 1px solid var(--line); padding-block: 32px; color: var(--muted); font-size: 15px; }
+
+  @media (max-width: 900px) {
+    section { padding-block: 80px; }
+    .brand ul { grid-template-columns: 1fr; max-width: 460px; }
+    .services li { grid-template-columns: 1fr auto; }
+    .services li p { grid-column: 1 / -1; }
+    .how ol { grid-template-columns: 1fr; gap: 36px; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding-inline: 20px; }
+    header nav { display: none; }
+    .hero .intro { font-size: 19px; }
+    .phones { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; gap: 18px; padding: 0 20px 24px; margin-inline: -20px; scrollbar-width: none; }
+    .phones li { scroll-snap-align: center; margin-top: 0 !important; }
+    .phones img { border-width: 8px; border-radius: 30px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .phones a { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="name" href="#top">John Cooper</a>
+    <nav aria-label="Sections"><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" id="work">
+    <div class="wrap">
+      <h1>Websites that get local businesses more calls.</h1>
+      <p class="intro">I build fast, phone-friendly websites for trades and small businesses in Middle Tennessee, plus the logos, cards, and graphics that go with them. You see a free sample before you pay anything.</p>
+      <a class="btn" href="#contact">Get a free sample</a>
+      <ul class="phones"><li><a href="work/hollow-oak/"><img src="img/work/hollow-oak-phone.jpg" alt="Hollow Oak Tree Care website on a phone" width="390" height="844" loading="lazy"></a><h3><a href="work/hollow-oak/">Hollow Oak Tree Care</a></h3><p>Tree Service &#183; Clarksville</p></li><li><a href="work/bright-slate/"><img src="img/work/bright-slate-phone.jpg" alt="Bright Slate Exterior Cleaning website on a phone" width="390" height="844" loading="lazy"></a><h3><a href="work/bright-slate/">Bright Slate Exterior Cleaning</a></h3><p>Pressure Washing &#183; Murfreesboro</p></li><li><a href="work/ridgeline/"><img src="img/work/ridgeline-phone.jpg" alt="Ridgeline Roofing Co. website on a phone" width="390" height="844" loading="lazy"></a><h3><a href="work/ridgeline/">Ridgeline Roofing Co.</a></h3><p>Roofing &amp; Exteriors &#183; Nashville</p></li></ul>
+      <p class="note">These three are sample businesses I made up to show my work. Tap one to open the full site.</p>
+    </div>
+  </section>
+
+  <section class="brand">
+    <div class="wrap">
+      <h2>Business cards and profile pictures</h2>
+      <p class="intro">A matching look everywhere customers see you: the truck, the card in their hand, and your Facebook page.</p>
+      <ul><li><div class="cardwrap"><svg class="card" viewBox="0 0 350 200" role="img" aria-label="Business card for Hollow Oak Tree Care"><rect width="350" height="200" rx="8" fill="#1c3f23"/><rect x="0" y="168" width="350" height="32" fill="#2f6b3a"/><g transform="translate(24 24) scale(.9)"><circle cx="24" cy="18" r="13" fill="#fff"/><rect x="21.5" y="26" width="5" height="16" rx="1.5" fill="#fff"/></g><text x="24" y="104" class="cn" fill="#fff" style="font-size:21px">Hollow Oak Tree Care</text><text x="24" y="126" class="ct" fill="#ffffffcc">Tree Service &#183; Clarksville, TN</text><text x="24" y="189" class="cp" fill="#fff">(931) 555-0142</text><text x="326" y="189" class="cp" fill="#fff" text-anchor="end">Free estimates</text></svg></div><svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Profile picture for Hollow Oak Tree Care"><circle cx="60" cy="60" r="60" fill="#2f6b3a"/><g transform="translate(30 28) scale(1.25)"><circle cx="24" cy="18" r="13" fill="#fff"/><rect x="21.5" y="26" width="5" height="16" rx="1.5" fill="#fff"/></g></svg><p>Hollow Oak Tree Care</p></li><li><div class="cardwrap"><svg class="card" viewBox="0 0 350 200" role="img" aria-label="Business card for Bright Slate Exterior Cleaning"><rect width="350" height="200" rx="8" fill="#0a4a50"/><rect x="0" y="168" width="350" height="32" fill="#0e7c86"/><g transform="translate(24 24) scale(.9)"><path d="M24 5C24 5 11 20 11 29a13 13 0 0 0 26 0C37 20 24 5 24 5z" fill="#fff"/></g><text x="24" y="104" class="cn" fill="#fff" style="font-size:16.1px">Bright Slate Exterior Cleaning</text><text x="24" y="126" class="ct" fill="#ffffffcc">Pressure Washing &#183; Murfreesboro, TN</text><text x="24" y="189" class="cp" fill="#fff">(615) 555-0187</text><text x="326" y="189" class="cp" fill="#fff" text-anchor="end">Free estimates</text></svg></div><svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Profile picture for Bright Slate Exterior Cleaning"><circle cx="60" cy="60" r="60" fill="#0e7c86"/><g transform="translate(30 28) scale(1.25)"><path d="M24 5C24 5 11 20 11 29a13 13 0 0 0 26 0C37 20 24 5 24 5z" fill="#fff"/></g></svg><p>Bright Slate Exterior Cleaning</p></li><li><div class="cardwrap"><svg class="card" viewBox="0 0 350 200" role="img" aria-label="Business card for Ridgeline Roofing Co."><rect width="350" height="200" rx="8" fill="#5c1f19"/><rect x="0" y="168" width="350" height="32" fill="#a1352b"/><g transform="translate(24 24) scale(.9)"><path d="M5 25L24 9l19 16" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><rect x="31" y="9" width="5" height="9" fill="#fff"/><path d="M12 27v14h24V27" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></g><text x="24" y="104" class="cn" fill="#fff" style="font-size:21px">Ridgeline Roofing Co.</text><text x="24" y="126" class="ct" fill="#ffffffcc">Roofing &amp; Exteriors &#183; Nashville, TN</text><text x="24" y="189" class="cp" fill="#fff">(615) 555-0113</text><text x="326" y="189" class="cp" fill="#fff" text-anchor="end">Free estimates</text></svg></div><svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Profile picture for Ridgeline Roofing Co."><circle cx="60" cy="60" r="60" fill="#a1352b"/><g transform="translate(30 28) scale(1.25)"><path d="M5 25L24 9l19 16" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><rect x="31" y="9" width="5" height="9" fill="#fff"/><path d="M12 27v14h24V27" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></g></svg><p>Ridgeline Roofing Co.</p></li></ul>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <h2>What I can make for you</h2>
+      <ul><li><h3>Website</h3><p>A fast, phone-friendly site on your own .com with a quote form that texts you every new lead. I host it and make your changes.</p><span>Free sample first</span></li><li><h3>Google Business Profile</h3><p>Set up or cleaned up: hours, photos, services, and the right category, so you show up on Google Maps.</p><span>$75</span></li><li><h3>Logo + profile picture</h3><p>A simple mark that reads at tiny sizes, plus versions sized for Facebook, Instagram, and Google.</p><span>$60</span></li><li><h3>Business cards</h3><p>Print-ready front and back, set up for Vistaprint or any local print shop.</p><span>$35</span></li><li><h3>Flyers and door hangers</h3><p>One-page designs for neighborhoods you want to work in, ready to print.</p><span>$35</span></li><li><h3>Social media graphics</h3><p>Five posts in your colors: before-and-after, reviews, seasonal specials.</p><span>$40</span></li></ul>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol>
+        <li><h3>I make a free sample</h3><p>Using your business name, services, and reviews. No cost and no commitment.</p></li>
+        <li><h3>You tell me what to change</h3><p>Colors, wording, photos from your own jobs. I make the changes.</p></li>
+        <li><h3>It goes live</h3><p>On your own .com. New quote requests go straight to your phone.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Want to see what your site could look like?</h2>
+      <p class="intro">Send me your business name and I'll make you a free sample.</p>
+      <p class="mail">Contact details coming soon.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">John Cooper &middot; Middle Tennessee</div></footer>
+</body>
+</html>
