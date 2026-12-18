@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>John Cooper | Websites and design for local businesses</title>
-<meta name="description" content="Fast, phone-friendly websites, logos, and business cards for local businesses in Middle Tennessee. Free sample first.">
+<title>John Cooper Web Design | Websites for local businesses</title>
+<meta name="description" content="Fast, phone-friendly websites, logos, and business cards for local businesses in Middle Tennessee and the Birmingham area. Free sample first.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%2312302f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f2c230'/%3E%3C/svg%3E">
+<link rel="icon" href="img/brand/jc-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/brand/jc-180.png">
 <link rel="preload" href="fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face { font-family: "Schibsted Grotesk"; src: url("fonts/schibsted.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
@@ -36,7 +37,9 @@
   .btn:hover { background: color-mix(in oklab, var(--signal) 82%, #000); border-color: transparent; }
 
   header .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: 22px; }
-  .name { font-weight: 800; font-size: 20px; letter-spacing: -.02em; text-decoration: none; }
+  .name { font-weight: 800; font-size: 20px; letter-spacing: -.02em; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+  .name img { border-radius: 8px; flex: none; }
+  @media (max-width: 560px) { .name { font-size: 17px; gap: 8px; } .name img { width: 28px; height: 28px; } }
   header nav { display: flex; gap: 28px; font-size: 16px; font-weight: 600; }
   header nav a { text-decoration: none; }
   header nav a:hover { text-decoration: underline; }
@@ -109,7 +112,7 @@
 <body>
 <header>
   <div class="wrap">
-    <a class="name" href="#top">John Cooper</a>
+    <a class="name" href="#top"><img src="img/brand/jc-64.png" width="32" height="32" alt="">John Cooper Web Design</a>
     <nav aria-label="Sections"><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
@@ -135,7 +138,7 @@
   <section class="services" id="services">
     <div class="wrap">
       <h2>What I can make for you</h2>
-      <ul><li><h3>Website</h3><p>A fast, phone-friendly site on your own .com with a quote form that sends every new lead straight to your phone. I host it and make your changes.</p><span>Free sample first</span></li><li><h3>Google Business Profile</h3><p>Set up or cleaned up: hours, photos, services, and the right category, so you show up on Google Maps.</p><span>$75</span></li><li><h3>Logo + profile picture</h3><p>A simple mark that reads at tiny sizes, plus versions sized for Facebook, Instagram, and Google.</p><span>$60</span></li><li><h3>Business cards</h3><p>Print-ready front and back, set up for Vistaprint or any local print shop.</p><span>$35</span></li><li><h3>Flyers and door hangers</h3><p>One-page designs for neighborhoods you want to work in, ready to print.</p><span>$35</span></li><li><h3>Social media graphics</h3><p>Five posts in your colors: before-and-after, reviews, seasonal specials.</p><span>$40</span></li></ul>
+      <ul><li><h3>Website</h3><p>A fast, phone-friendly site on your own .com with a quote form that sends every new lead straight to your phone. Hosting, your .com, and changes included, with nothing upfront. Rather own it outright? $500 one time. Either way, you see a free sample first.</p><span>$99/mo</span></li><li><h3>Google Business Profile</h3><p>Set up or cleaned up: hours, photos, services, and the right category, so you show up on Google Maps.</p><span>$75</span></li><li><h3>Logo + profile picture</h3><p>A simple mark that reads at tiny sizes, plus versions sized for Facebook, Instagram, and Google.</p><span>$60</span></li><li><h3>Business cards</h3><p>Print-ready front and back, set up for Vistaprint or any local print shop.</p><span>$35</span></li><li><h3>Flyers and door hangers</h3><p>One-page designs for neighborhoods you want to work in, ready to print.</p><span>$35</span></li><li><h3>Social media graphics</h3><p>Five posts in your colors: before-and-after, reviews, seasonal specials.</p><span>$40</span></li></ul>
     </div>
   </section>
 
@@ -158,6 +161,6 @@
     </div>
   </section>
 </main>
-<footer><div class="wrap">John Cooper &middot; Middle Tennessee</div></footer>
+<footer><div class="wrap">John Cooper Web Design &middot; Middle Tennessee and the Birmingham area</div></footer>
 </body>
 </html>
