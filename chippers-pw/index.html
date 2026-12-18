@@ -234,7 +234,7 @@
         <label>Details <textarea name="details" rows="4" placeholder="Address, size of the job, anything we should know"></textarea></label>
         <button class="btn" type="submit">Send my request</button>
       </form>
-      <p class="ok" id="ok" role="status" tabindex="-1"><strong>Request sent.</strong> On the live site, this goes straight to Chipper&#x27;s Pressure Washing by text and email.</p>
+      <p class="ok" id="ok" role="status" tabindex="-1"><strong>Request sent.</strong> On the live site, this goes straight to Chipper&#x27;s Pressure Washing's email, so it pops up on your phone.</p>
     </div>
   </div>
 </main>
@@ -247,6 +247,7 @@
 <div class="callbar"><a class="btn" href="mailto:Chipperspw@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email us</a></div>
 <script>
   document.getElementById("qf").addEventListener("submit", function (e) {
+    if (this.dataset.live) return;
     e.preventDefault();
     this.hidden = true;
     var ok = document.getElementById("ok");

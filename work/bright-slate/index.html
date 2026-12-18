@@ -247,6 +247,7 @@
 <div class="callbar"><a class="btn" href="tel:+16155550187"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call (615) 555-0187</a></div>
 <script>
   document.getElementById("qf").addEventListener("submit", function (e) {
+    if (this.dataset.live) return;
     e.preventDefault();
     this.hidden = true;
     var ok = document.getElementById("ok");
