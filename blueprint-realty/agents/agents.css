@@ -1,0 +1,120 @@
+/* BluePrint agent pages (built by agents.py). Same world as the BluePrint sample: blueprint paper, BluePrint navy, Archivo, one red "here" mark. */
+@font-face { font-family: "Archivo"; src: url("../../fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root {
+  --bp: #0f3b73; --navy: #012169; --line: rgba(255,255,255,.86); --soft: #c9d8ee;
+  --paper: #f5f7fa; --ink: #0b1f3f; --muted: #4a5a73; --rule: #d6dde8; --red: #e0473a; --wide: 1200px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 400 17px/1.6 "Archivo", system-ui, sans-serif; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--navy); color: #fff; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; font-stretch: 118%; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; text-wrap: balance; }
+h2 { font-size: clamp(30px, 3.4vw, 44px); }
+.wrap { max-width: var(--wide); margin: 0 auto; padding: 0 32px; }
+section { padding-block: 96px; }
+.lead { font-size: 19px; color: var(--muted); max-width: 56ch; margin: 18px 0 0; }
+
+.sample { margin: 0; padding: 9px 16px; background: var(--ink); color: #dbe5f3; font-size: 14px; text-align: center; }
+.sample a { color: #fff; }
+
+.blue { background-color: var(--bp); color: #fff;
+  background-image: linear-gradient(rgba(255,255,255,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.075) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; background-position: -1px -1px; }
+.blue .lead { color: var(--soft); }
+
+/* Header: the brokerage name is the biggest thing in it (Alabama rule 790-X-3-.16: brokerage shown prominently). */
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 18px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 750; font-stretch: 112%; font-size: 20px; letter-spacing: -.01em; }
+.brand img { width: 52px; height: 52px; }
+.top nav { display: flex; gap: 28px; font-weight: 600; font-size: 16px; }
+.top nav a { text-decoration: none; color: var(--soft); transition: color .15s ease; }
+.top nav a:hover { color: #fff; }
+
+.hero { border-top: 1px solid rgba(255,255,255,.12); }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; padding-block: 24px 40px; }
+.kicker { margin: 0 0 14px; font-weight: 700; font-size: 16px; color: var(--soft); }
+.hero h1 { font-size: clamp(44px, 5.4vw, 80px); line-height: .95; letter-spacing: -.035em; }
+.role { margin: 14px 0 0; font-size: 21px; font-weight: 600; color: #fff; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; font: inherit; font-weight: 700; font-size: 17px; line-height: 1.1; padding: 17px 24px; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+.btn-light { background: #fff; color: var(--navy); }
+.btn-light:hover { background: var(--soft); }
+.btn-line { border-color: var(--line); color: #fff; }
+.btn-line:hover { background: #fff; color: var(--navy); }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: var(--bp); }
+.btn-outline { border-color: var(--navy); color: var(--navy); }
+.btn-outline:hover { background: var(--navy); color: #fff; }
+
+/* Portrait drawn like a detail on a plan: white frame, red corner mark. */
+.portrait { margin: 0; position: relative; justify-self: end; width: min(100%, 400px); }
+.portrait img, .portrait .mono { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--line); outline: 10px solid rgba(255,255,255,.08); }
+.portrait::after { content: ""; position: absolute; right: -14px; bottom: 34px; width: 56px; height: 56px; border-right: 3px solid var(--red); border-bottom: 3px solid var(--red); pointer-events: none; }
+.portrait figcaption { margin-top: 12px; font-size: 14px; color: var(--soft); }
+.mono { display: grid !important; place-items: center; background: rgba(255,255,255,.06); }
+.mono span { font-size: clamp(88px, 11vw, 150px); font-weight: 800; font-stretch: 125%; letter-spacing: -.04em; color: #fff; }
+
+.areas { background: #fff; }
+.towns { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.towns li { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 20px 22px; display: flex; flex-direction: column; gap: 4px; }
+.towns .town { font-size: 20px; font-weight: 750; font-stretch: 110%; text-decoration: none; color: var(--navy); }
+.towns .town:hover { color: var(--red); }
+.towns .worth { font-size: 15px; color: var(--muted); }
+
+.paths .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.panel { background: #fff; border: 1px solid var(--rule); padding: 40px; }
+.steps { list-style: none; counter-reset: step; margin: 28px 0 0; padding: 0; display: grid; gap: 22px; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; }
+.steps li::before { content: counter(step); grid-row: span 2; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--navy); color: var(--navy); font-weight: 800; }
+.steps h3 { font-size: 19px; font-stretch: 106%; letter-spacing: -.01em; align-self: center; }
+.steps p { margin: 4px 0 0; color: var(--muted); font-size: 16px; }
+.value { margin-top: 24px; padding: 22px; background: var(--paper); border: 1px solid var(--rule); }
+.value label { display: block; font-weight: 700; margin-bottom: 10px; }
+.value .row { display: flex; gap: 10px; }
+.value input { flex: 1; min-width: 0; font: inherit; padding: 14px 14px; border: 1px solid #9fb0c8; background: #fff; color: var(--ink); }
+.value input:focus-visible { outline: 3px solid var(--red); outline-offset: 0; }
+.value .note { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+
+.brokerage .wrap { display: grid; grid-template-columns: 180px 1fr; gap: 48px; align-items: center; }
+.brokerage .mark { width: 180px; height: 180px; }
+.brokerage .links { display: flex; flex-wrap: wrap; gap: 24px; margin: 26px 0 0; font-weight: 700; }
+.brokerage .office { margin: 18px 0 0; color: var(--soft); font-size: 16px; }
+
+.contact { background: #fff; text-align: left; }
+.contact .mail { margin: 16px 0 0; color: var(--muted); overflow-wrap: anywhere; }
+
+.foot { background: var(--navy); color: var(--soft); padding-block: 40px; font-size: 15px; }
+.foot p { margin: 6px 0; }
+.foot p:first-child { display: flex; align-items: center; gap: 12px; color: #fff; font-size: 17px; }
+.foot img { width: 36px; height: 36px; }
+
+/* Team page */
+.team-hero .wrap { padding-block: 40px 72px; }
+.team-hero h1 { font-size: clamp(44px, 5vw, 72px); letter-spacing: -.035em; }
+.team { background: #fff; }
+.team ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 40px 28px; }
+.team a { text-decoration: none; display: block; }
+.team img, .team .mono { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--rule); }
+.team .mono { background: var(--bp); }
+.team .mono span { font-size: 72px; }
+.team h3 { font-size: 19px; font-stretch: 106%; margin-top: 14px; color: var(--navy); }
+.team a:hover h3 { color: var(--red); text-decoration: underline; }
+.team p { margin: 3px 0 0; color: var(--muted); font-size: 15px; }
+
+@media (max-width: 900px) {
+  section { padding-block: 64px; }
+  .wrap { padding: 0 20px; }
+  .top nav { display: none; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 36px; padding-block: 16px 56px; }
+  .portrait { justify-self: start; width: min(100%, 340px); }
+  .paths .grid2 { grid-template-columns: 1fr; }
+  .panel { padding: 26px 22px; }
+  .value .row { flex-direction: column; }
+  .brokerage .wrap { grid-template-columns: 1fr; gap: 24px; }
+  .brokerage .mark { width: 110px; height: 110px; }
+  .btn { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
