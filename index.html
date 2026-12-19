@@ -60,6 +60,19 @@
   .phones p { margin: 2px 0 0; color: var(--muted); font-size: 16px; }
   .note { color: var(--muted); font-size: 15px; margin: 48px 0 0; }
 
+  .featured ol { list-style: none; margin: 56px 0 0; padding: 0; display: grid; gap: 72px; }
+  .featured li { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; }
+  .featured li:nth-child(even) { grid-template-columns: 1fr 1.35fr; }
+  .featured li:nth-child(even) .shot { order: 2; }
+  .featured .shot { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(18,48,47,.45); transition: transform .25s cubic-bezier(.16,1,.3,1); }
+  .featured .shot:hover { transform: translateY(-6px); }
+  .featured .shot img { display: block; width: 100%; height: auto; }
+  .featured .tag { display: inline-block; margin: 0 0 12px; padding: 4px 10px; border-radius: 999px; background: var(--mist); font-size: 14px; font-weight: 650; }
+  .featured h3 { font-size: 28px; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
+  .featured h3 a { text-decoration: none; }
+  .featured h3 a:hover { text-decoration: underline; }
+  .featured .kind { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
+  .featured li div > p:last-child { margin: 14px 0 0; max-width: 42ch; }
   .brand { background: var(--mist); }
   .brand ul { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
   .brand li { display: grid; grid-template-columns: 1fr 64px; gap: 16px; align-items: end; }
@@ -85,6 +98,17 @@
   .how h3 { color: #fff; font-size: 23px; font-weight: 750; margin-bottom: 8px; }
   .how p { margin: 0; max-width: 34ch; }
 
+  .about .wrap { display: grid; grid-template-columns: minmax(260px, 400px) 1fr; gap: 72px; align-items: start; }
+  .about figure { margin: 0; }
+  .about figure img { display: block; width: 100%; height: auto; border-radius: 28px; box-shadow: 0 24px 48px -24px rgba(18,48,47,.5); background: var(--mist); }
+  .about figcaption { margin-top: 14px; color: var(--muted); font-size: 15px; }
+  .about .lede { font-size: 21px; line-height: 1.55; margin: 22px 0 0; max-width: 34em; }
+  .about .lede + p { color: var(--muted); margin: 16px 0 0; max-width: 36em; }
+  .about dl { margin: 44px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; }
+  .about dl div { border-top: 2px solid var(--ink); padding-top: 16px; }
+  .about dt { font-weight: 750; font-size: 19px; letter-spacing: -.01em; }
+  .about dd { margin: 6px 0 0; color: var(--muted); font-size: 16px; max-width: 34ch; }
+
   .contact h2 { max-width: 16ch; }
   .contact .btn { margin-top: 32px; }
   .mail { color: var(--muted); margin: 16px 0 0; }
@@ -92,11 +116,15 @@
   footer { border-top: 1px solid var(--line); padding-block: 32px; color: var(--muted); font-size: 15px; }
 
   @media (max-width: 900px) {
+    .featured li, .featured li:nth-child(even) { grid-template-columns: 1fr; gap: 24px; }
+    .featured li:nth-child(even) .shot { order: 0; }
     section { padding-block: 80px; }
     .brand ul { grid-template-columns: 1fr; max-width: 460px; }
     .services li { grid-template-columns: 1fr auto; }
     .services li p { grid-column: 1 / -1; }
     .how ol { grid-template-columns: 1fr; gap: 36px; }
+    .about .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .about figure { max-width: 360px; }
   }
   @media (max-width: 640px) {
     .wrap { padding-inline: 20px; }
@@ -105,6 +133,8 @@
     .phones { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; gap: 18px; padding: 0 20px 24px; margin-inline: -20px; scrollbar-width: none; }
     .phones li { scroll-snap-align: center; margin-top: 0 !important; }
     .phones img { border-width: 8px; border-radius: 30px; }
+    .about dl { grid-template-columns: 1fr; gap: 24px; }
+    .about .lede { font-size: 19px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .phones a { transition: none; } }
 </style>
@@ -113,7 +143,7 @@
 <header>
   <div class="wrap">
     <a class="name" href="#top"><img src="img/brand/jc-64.png" width="32" height="32" alt="">JC Web Design</a>
-    <nav aria-label="Sections"><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Sections"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 <main id="top">
@@ -124,6 +154,14 @@
       <a class="btn" href="#contact">Get a free sample</a>
       <ul class="phones"><li><a href="work/hollow-oak/"><img src="img/work/hollow-oak-phone.jpg" alt="Hollow Oak Tree Care website on a phone" width="390" height="844" loading="lazy"></a><h3><a href="work/hollow-oak/">Hollow Oak Tree Care</a></h3><p>Tree Service &#183; Clarksville</p></li><li><a href="work/bright-slate/"><img src="img/work/bright-slate-phone.jpg" alt="Bright Slate Exterior Cleaning website on a phone" width="390" height="844" loading="lazy"></a><h3><a href="work/bright-slate/">Bright Slate Exterior Cleaning</a></h3><p>Pressure Washing &#183; Murfreesboro</p></li><li><a href="work/ridgeline/"><img src="img/work/ridgeline-phone.jpg" alt="Ridgeline Roofing Co. website on a phone" width="390" height="844" loading="lazy"></a><h3><a href="work/ridgeline/">Ridgeline Roofing Co.</a></h3><p>Roofing &amp; Exteriors &#183; Nashville</p></li></ul>
       <p class="note">These three are sample businesses I made up to show my work. Tap one to open the full site.</p>
+    </div>
+  </section>
+
+  <section class="featured" id="recent">
+    <div class="wrap">
+      <h2>Recent work for real businesses</h2>
+      <p class="intro">Free sample redesigns I built for real businesses, so they could see the upgrade before paying anything. Tap one to open the full site.</p>
+      <ol><li><a class="shot" href="blueprint-realty/"><img src="img/work/blueprint-realty-desk.jpg" alt="BluePrint Realty Company website" width="1200" height="750" loading="lazy"></a><div><p class="tag">Sample redesign</p><h3><a href="blueprint-realty/">BluePrint Realty Company</a></h3><p class="kind">Real estate brokerage, Pelham, AL</p><p>Leads with where they sell: a drafted map of Alabama from Huntsville to the Gulf, every town one tap from its listings, and the founder&#x27;s real track record.</p></div></li><li><a class="shot" href="diana-will/"><img src="img/work/diana-will-desk.jpg" alt="Diana Will, Movement Mortgage website" width="1200" height="750" loading="lazy"></a><div><p class="tag">Sample website</p><h3><a href="diana-will/">Diana Will, Movement Mortgage</a></h3><p class="kind">Loan officer, Hoover, AL</p><p>A personal page instead of a template: one clear Apply button, her loans grouped by what you want to do, real reviews, and every license number in the footer.</p></div></li><li><a class="shot" href="movement/"><img src="img/work/movement-desk.jpg" alt="Movement Mortgage website" width="1200" height="750" loading="lazy"></a><div><p class="tag">Homepage concept, not affiliated</p><h3><a href="movement/">Movement Mortgage</a></h3><p class="kind">National mortgage lender</p><p>Puts Movement&#x27;s biggest difference, giving nearly half its profits back, at the center of the homepage, with the three main paths one tap away.</p></div></li></ol>
     </div>
   </section>
 
@@ -138,7 +176,7 @@
   <section class="services" id="services">
     <div class="wrap">
       <h2>What I can make for you</h2>
-      <ul><li><h3>Website</h3><p>A fast, phone-friendly site on your own .com with a quote form that sends every new lead straight to your phone. Hosting is $20 a month with your .com and small changes included, or take the files and host it anywhere. My first 3 clients get the build for $249. You see a free sample first and only pay once you&#x27;re happy with it.</p><span>$500</span></li><li><h3>Google Business Profile</h3><p>Set up or cleaned up: hours, photos, services, and the right category, so you show up on Google Maps.</p><span>$75</span></li><li><h3>Logo + profile picture</h3><p>A simple mark that reads at tiny sizes, plus versions sized for Facebook, Instagram, and Google.</p><span>$60</span></li><li><h3>Business cards</h3><p>Print-ready front and back, set up for Vistaprint or any local print shop.</p><span>$35</span></li><li><h3>Flyers and door hangers</h3><p>One-page designs for neighborhoods you want to work in, ready to print.</p><span>$35</span></li><li><h3>Social media graphics</h3><p>Five posts in your colors: before-and-after, reviews, seasonal specials.</p><span>$40</span></li></ul>
+      <ul><li><h3>Website</h3><p>A fast, phone-friendly site on your own .com with a quote form that sends every new lead straight to your phone. Hosting is $20 a month with your .com and small changes included, or take the files and host it anywhere. Founding price: $100 for my first 3 clients, in exchange for an honest review. You see a free sample first and only pay once you&#x27;re happy with it.</p><span>$250</span></li><li><h3>Google Business Profile</h3><p>Set up or cleaned up: hours, photos, services, and the right category, so you show up on Google Maps.</p><span>$75</span></li><li><h3>Logo + profile picture</h3><p>A simple mark that reads at tiny sizes, plus versions sized for Facebook, Instagram, and Google.</p><span>$60</span></li><li><h3>Business cards</h3><p>Print-ready front and back, set up for Vistaprint or any local print shop.</p><span>$35</span></li><li><h3>Flyers and door hangers</h3><p>One-page designs for neighborhoods you want to work in, ready to print.</p><span>$35</span></li><li><h3>Social media graphics</h3><p>Five posts in your colors: before-and-after, reviews, seasonal specials.</p><span>$40</span></li></ul>
     </div>
   </section>
 
@@ -150,6 +188,26 @@
         <li><h3>You tell me what to change</h3><p>Colors, wording, photos from your own jobs. I make the changes.</p></li>
         <li><h3>It goes live</h3><p>On your own .com. New quote requests go straight to your phone.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <figure>
+        <img src="img/brand/john.jpg" width="720" height="900" alt="John Cooper in a black suit, standing on a lawn" loading="lazy">
+        <figcaption>John Cooper, founder of JC Web Design</figcaption>
+      </figure>
+      <div>
+        <h2>Who's building your site</h2>
+        <p class="lede">I'm John Cooper, a mechatronics engineering student at MTSU in Murfreesboro. I grew up in the Birmingham area, so I know both places I work in.</p>
+        <p>Engineering taught me to build things that work, not just things that look good. I run my own servers at home, which is how I keep sites online for $20 a month. Away from websites, I'm on a team building a self-driving robot car for the NRC Autonomous Vehicle Challenge.</p>
+        <dl>
+          <div><dt>Premium work, fair price</dt><dd>I believe every local business deserves a site as good as the big companies have, without paying top dollar for it.</dd></div>
+          <div><dt>See it before you pay</dt><dd>I build you a free sample first. You only pay once you're happy with it.</dd></div>
+          <div><dt>You deal with me</dt><dd>No call center and no account manager. The person who built your site is the one who answers.</dd></div>
+          <div><dt>Hosted on my own servers</dt><dd>I run the hardware your site lives on and keep an eye on it, so small fixes don't turn into support tickets.</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 

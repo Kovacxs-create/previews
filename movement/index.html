@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movement Mortgage | Homepage redesign concept by JC Web Design</title>
+<meta name="description" content="A homepage redesign concept for Movement Mortgage by John Cooper, JC Web Design. Not affiliated with or endorsed by Movement Mortgage.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Albert Sans"; src: url("../fonts/albert-sans.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
+  :root {
+    --red: #e40707;        /* Movement red: 4.85:1 on white */
+    --red-hover: #c40606;
+    --red-press: #a30505;
+    --black: #000;
+    --white: #fff;
+    --ink-2: #4a4a4a;      /* secondary text on white, 8.9:1 */
+    --paper: #f4f4f4;      /* quiet band */
+    --rule: #d6d6d6;
+    --dim: #2b2b2b;        /* empty blocks on black */
+    --on-dark: #bdbdbd;    /* secondary text on black, 10.6:1 */
+    --wide: 1240px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 400 18px/1.55 "Albert Sans", system-ui, sans-serif; color: var(--black); background: var(--white); -webkit-font-smoothing: antialiased; }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 3px solid var(--black); outline-offset: 3px; border-radius: 2px; }
+  .on-dark :focus-visible, .talk :focus-visible, .concept :focus-visible { outline-color: var(--white); }
+  ::selection { background: var(--red); color: var(--white); }
+
+  h1, h2, h3 { margin: 0; text-wrap: balance; }
+  h2 { font-size: clamp(34px, 4.2vw, 56px); font-weight: 750; line-height: 1.02; letter-spacing: -.03em; }
+  h3 { font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+  p { margin: 0; text-wrap: pretty; }
+  ul { margin: 0; padding: 0; list-style: none; }
+
+  .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 40px; }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 50; padding: 10px 16px; background: var(--black); color: var(--white); font-weight: 600; }
+  .skip:focus { top: 12px; }
+
+  /* ---------- concept notice ---------- */
+  .concept { margin: 0; padding: 10px 20px; background: var(--black); color: var(--white); font-size: 14px; line-height: 1.45; text-align: center; }
+  .concept a { color: var(--white); font-weight: 600; }
+
+  /* ---------- buttons (motion 1: hover + press) ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 26px; border-radius: 6px; border: 2px solid transparent; font-size: 18px; font-weight: 650; line-height: 1.1; text-decoration: none; transition: background-color .16s ease, color .16s ease, transform .08s ease; }
+  .btn:active { transform: translateY(1px); }
+  .btn-red { background: var(--red); color: var(--white); }
+  .btn-red:hover { background: var(--red-hover); }
+  .btn-red:active { background: var(--red-press); }
+  .btn-line { border-color: var(--black); color: var(--black); }
+  .btn-line:hover { background: var(--black); color: var(--white); }
+  .btn-white { background: var(--white); color: var(--black); }
+  .btn-white:hover { background: var(--black); color: var(--white); }
+  .btn-sm { min-height: 44px; padding: 0 18px; font-size: 16px; }
+
+  /* ---------- header ---------- */
+  .top { position: sticky; top: 0; z-index: 20; background: var(--white); border-bottom: 1px solid var(--rule); }
+  .top-in { display: flex; align-items: center; gap: 28px; min-height: 76px; }
+  .mark { font-size: 22px; font-weight: 800; letter-spacing: -.025em; line-height: 1; text-decoration: none; white-space: nowrap; }
+  .mark span { font-weight: 400; }
+  .nav { display: flex; gap: 26px; margin-left: 12px; }
+  .nav a { font-size: 16px; font-weight: 500; text-decoration: none; }
+  .nav a:hover { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+  .top-act { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+  .menu { position: relative; display: none; }
+  .menu summary { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 2px solid var(--black); border-radius: 6px; font-size: 16px; font-weight: 650; cursor: pointer; list-style: none; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu[open] summary { background: var(--black); color: var(--white); }
+  .menu ul { position: absolute; right: 0; top: calc(100% + 10px); width: min(300px, calc(100vw - 40px)); padding: 8px 0; background: var(--white); border: 2px solid var(--black); border-radius: 8px; }
+  .menu li a { display: block; padding: 11px 20px; font-size: 18px; font-weight: 550; text-decoration: none; }
+  .menu li a:hover { background: var(--paper); }
+  .menu .menu-pay { border-bottom: 1px solid var(--rule); font-weight: 700; }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 56px 0 64px; }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 72px; align-items: end; }
+  h1 { font-size: clamp(42px, 6.3vw, 92px); font-weight: 800; line-height: .94; letter-spacing: -.045em; }
+  h1 span { display: block; }
+  .lead { max-width: 34em; margin-top: 28px; font-size: clamp(18px, 1.5vw, 21px); color: var(--ink-2); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .pay-line { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 17px; color: var(--ink-2); max-width: 34em; }
+  .pay-line a { color: var(--black); font-weight: 700; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+
+  .paths { padding: 28px 30px 10px; background: var(--paper); border-radius: 10px; }
+  .paths-h { font-size: 18px; font-weight: 650; letter-spacing: 0; line-height: 1.3; }
+  .paths li + li { border-top: 1px solid var(--rule); }
+  .paths a { display: block; padding: 20px 0; text-decoration: none; }
+  .p-t { display: block; font-size: 26px; font-weight: 750; letter-spacing: -.02em; line-height: 1.15; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: .18em; }
+  .paths a:hover .p-t { text-decoration-thickness: 4px; }
+  .p-d { display: block; margin-top: 8px; font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+
+  /* ---------- impact: the signature ---------- */
+  .impact { padding: 80px 0 112px; background: var(--black); color: var(--white); }
+  .impact-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: end; }
+  .impact h2 { font-size: clamp(40px, 5.4vw, 76px); }
+  .impact-copy p { font-size: clamp(18px, 1.5vw, 21px); color: #dcdcdc; max-width: 32em; }
+  .impact-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 20px; }
+  .impact-links a { font-weight: 650; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+
+  .profit { margin: 72px 0 0; }
+  .row { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 40px; align-items: center; }
+  .row + .row { margin-top: 22px; }
+  .row-n { display: block; font-size: 34px; font-weight: 750; letter-spacing: -.025em; line-height: 1.05; }
+  .row-movement .row-n { color: var(--red); }  /* large text: 4.3:1 on black passes AA large */
+  .row-t { display: block; margin-top: 4px; font-size: 16px; color: var(--on-dark); }
+  .strip { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+  .b { display: block; height: 68px; border-radius: 3px; background: var(--dim); }
+  .b.min { background: transparent; box-shadow: inset 0 0 0 2px var(--white); }
+  .b.on { background: var(--red); }
+  .b.part { background: repeating-linear-gradient(135deg, var(--red) 0 5px, transparent 5px 11px); box-shadow: inset 0 0 0 2px var(--red); }
+  .axis { margin-top: 12px; }
+  .ticks { display: grid; grid-template-columns: 1fr auto 1fr; font-size: 14px; color: var(--on-dark); }
+  .ticks span:last-child { text-align: right; }
+  .profit figcaption { margin-top: 28px; padding-left: 330px; font-size: 16px; color: var(--on-dark); max-width: 1000px; }
+
+  /* motion 2: the one load moment. Blocks fill left to right when the chart scrolls in. */
+  .profit.wait .b.on { transform: scaleX(0); transform-origin: left center; }
+  .profit.go .b.on { transform: scaleX(1); transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+  .profit.go .b.on:nth-child(2) { transition-delay: .09s; }
+  .profit.go .b.on:nth-child(3) { transition-delay: .18s; }
+  .profit.go .b.on:nth-child(4) { transition-delay: .27s; }
+  .profit.go .b.on:nth-child(5) { transition-delay: .36s; }
+
+  .give { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin-top: 88px; }
+  .give a { display: block; padding-top: 22px; border-top: 1px solid #5c5c5c; text-decoration: none; }
+  .give h3 { font-size: 26px; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: .18em; }
+  .give a:hover h3 { text-decoration-thickness: 4px; }
+  .give p { margin-top: 8px; font-size: 17px; color: var(--on-dark); }
+
+  /* ---------- loan programs ---------- */
+  .programs { padding: 112px 0; }
+  .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: end; margin-bottom: 48px; }
+  .sec-head p { font-size: 19px; color: var(--ink-2); max-width: 30em; }
+  .sec-head .more { display: inline-block; margin-top: 12px; font-weight: 700; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+  .group { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 40px; padding: 26px 0; border-top: 1px solid var(--rule); }
+  .group:last-child { border-bottom: 1px solid var(--rule); }
+  .group ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 32px; }
+  .group li { font-size: 18px; line-height: 1.4; }
+  .group li a { font-weight: 600; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+
+  /* ---------- calculators ---------- */
+  .calcs { padding: 104px 0 112px; background: var(--paper); }
+  .calcs .sec-head { margin-bottom: 44px; }
+  .calc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  /* motion 3: the top rule turns red on hover */
+  .calc { display: block; padding-top: 20px; border-top: 4px solid var(--black); text-decoration: none; transition: border-color .18s ease; }
+  .calc:hover { border-top-color: var(--red); }
+  .calc h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+  .calc p { margin-top: 8px; font-size: 16px; color: var(--ink-2); }
+
+  /* ---------- talk to a person ---------- */
+  .talk { padding: 104px 0; background: var(--red); color: var(--white); }
+  .talk-in { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 80px; align-items: center; }
+  .quote { margin: 0; }
+  .quote blockquote { margin: 0; }
+  .quote p { font-size: clamp(24px, 2.6vw, 36px); font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
+  .quote figcaption { margin-top: 22px; font-size: 18px; font-weight: 700; }
+  .lo { padding-left: 56px; border-left: 2px solid rgba(255, 255, 255, .55); }
+  .lo h2 { font-size: clamp(32px, 3.2vw, 44px); }
+  .lo p { margin-top: 14px; font-size: 18px; }
+  .lo .btn { margin-top: 26px; }
+  .lo .call { margin-top: 18px; }
+  .lo .call a { font-weight: 700; }
+
+  /* ---------- footer ---------- */
+  .foot { padding: 80px 0 40px; background: var(--black); color: var(--white); font-size: 16px; }
+  .foot-top { display: grid; grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr)); gap: 40px; }
+  .foot .mark { font-size: 24px; }
+  .foot-brand p { margin-top: 10px; color: var(--on-dark); }
+  .foot-brand .tel { margin-top: 18px; color: var(--white); font-size: 20px; font-weight: 700; }
+  .foot h2 { font-size: 16px; font-weight: 700; letter-spacing: 0; line-height: 1.3; }
+  .foot ul { margin-top: 14px; }
+  .foot li + li { margin-top: 8px; }
+  .foot li a { color: var(--on-dark); text-decoration: none; }
+  .foot li a:hover { color: var(--white); text-decoration: underline; }
+  .legal { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px; margin-top: 64px; padding-top: 32px; border-top: 1px solid #444; font-size: 14px; line-height: 1.6; color: var(--on-dark); }
+  .legal p + p { margin-top: 12px; }
+  .legal a { color: var(--white); }
+  .legal strong { color: var(--white); font-weight: 650; }
+  .nw { white-space: nowrap; }
+  .foot-concept { margin-top: 40px; padding-top: 24px; border-top: 1px solid #444; font-size: 14px; color: var(--on-dark); }
+  .foot-concept a { color: var(--white); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1180px) {
+    .nav { display: none; }
+    .menu { display: block; }
+  }
+  @media (max-width: 1060px) {
+    .hero-in { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .paths { max-width: 640px; }
+    .impact-head, .sec-head { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .row { grid-template-columns: 220px minmax(0, 1fr); gap: 28px; }
+    .profit figcaption { padding-left: 248px; }
+    .group { grid-template-columns: 220px minmax(0, 1fr); gap: 28px; }
+    .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 32px; }
+    .talk-in { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+    .lo { padding: 40px 0 0; border-left: 0; border-top: 2px solid rgba(255, 255, 255, .55); }
+    .foot-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .foot-brand { grid-column: 1 / -1; }
+    .legal { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .legal > div + div { margin-top: 12px; }
+  }
+  @media (max-width: 700px) {
+    body { font-size: 17px; }
+    .wrap { padding: 0 20px; }
+    .top-in { min-height: 64px; gap: 12px; }
+    .mark { font-size: 20px; }
+    .top-act { display: none; }
+    .menu { margin-left: auto; }
+    .hero { padding: 40px 0 56px; }
+    h1 { font-size: clamp(40px, 11.4vw, 60px); }
+    .lead { margin-top: 20px; }
+    .ctas { flex-direction: column; margin-top: 26px; }
+    .ctas .btn { width: 100%; }
+    .pay-line { margin-top: 22px; padding-top: 16px; }
+    .paths { padding: 22px 20px 6px; }
+    .p-t { font-size: 23px; }
+    .impact, .programs, .calcs, .talk { padding: 72px 0; }
+    .profit { margin-top: 48px; }
+    .row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .row + .row { margin-top: 30px; }
+    .row-n { font-size: 28px; }
+    .strip { gap: 4px; }
+    .b { height: 44px; }
+    .axis .row-l { display: none; }
+    .axis { margin-top: 10px; }
+    .profit figcaption { padding-left: 0; }
+    .give { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 56px; }
+    .give h3 { font-size: 23px; }
+    .sec-head { margin-bottom: 32px; }
+    .group { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 22px 0; }
+    .group ul { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px 20px; }
+    .group li { font-size: 17px; }
+    .calc-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .lo .btn { width: 100%; }
+    .foot { padding-top: 56px; }
+    .foot-top { gap: 32px 20px; }
+    .legal { margin-top: 48px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .profit.wait .b.on { transform: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<p class="concept">Homepage redesign concept by John Cooper, <a href="../">JC Web Design</a>. Not affiliated with or endorsed by Movement Mortgage. All links go to movement.com.</p>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="./">Movement <span>Mortgage</span></a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="https://movement.com/loans">Loans</a></li>
+        <li><a href="https://movement.com/loans/heloc">HELOC</a></li>
+        <li><a href="https://movement.com/resources/mortgage-calculator">Calculators</a></li>
+        <li><a href="https://movement.com/impact">Impact</a></li>
+        <li><a href="https://movement.com/about">About</a></li>
+      </ul>
+    </nav>
+    <div class="top-act">
+      <a class="btn btn-line btn-sm" href="https://movement.com/paymymortgage">Pay my mortgage</a>
+      <a class="btn btn-red btn-sm" href="https://movement.com/apply">Get approved</a>
+    </div>
+    <details class="menu">
+      <summary>Menu</summary>
+      <ul>
+        <li><a class="menu-pay" href="https://movement.com/paymymortgage">Pay my mortgage</a></li>
+        <li><a href="https://movement.com/apply">Get approved</a></li>
+        <li><a href="https://movement.com/loans#find-a-loan-officer">Find a loan officer</a></li>
+        <li><a href="https://movement.com/loans">Loans</a></li>
+        <li><a href="https://movement.com/loans/heloc">HELOC</a></li>
+        <li><a href="https://movement.com/resources/mortgage-calculator">Calculators</a></li>
+        <li><a href="https://movement.com/impact">Impact</a></li>
+        <li><a href="https://movement.com/about">About</a></li>
+        <li><a href="https://movement.com/contact">Contact</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero-in">
+      <div>
+        <h1 id="hero-h"><span>Get approved.</span> <span>Move home.</span> <span>Love people.</span></h1>
+        <p class="lead">Home loans for buying, refinancing and borrowing against your home’s value. Simple. Quick. Stress free. Like moving home should be.</p>
+        <div class="ctas">
+          <a class="btn btn-red" href="https://movement.com/apply">Get approved</a>
+          <a class="btn btn-line" href="https://movement.com/loans#find-a-loan-officer">Find a loan officer</a>
+        </div>
+        <p class="pay-line"><span>Already have a Movement loan?</span> <a href="https://movement.com/paymymortgage">Pay my mortgage</a></p>
+      </div>
+
+      <nav class="paths" aria-labelledby="paths-h">
+        <h2 class="paths-h" id="paths-h">What would you like to do?</h2>
+        <ul>
+          <li><a href="https://movement.com/loans">
+            <span class="p-t">Buy a home</span>
+            <span class="p-d">Compare home loans, from FHA and VA to jumbo.</span>
+          </a></li>
+          <li><a href="https://movement.com/resources/refinance-calculator">
+            <span class="p-t">Refinance</span>
+            <span class="p-d">Replace your current loan with a new one. Start with the refinance calculator.</span>
+          </a></li>
+          <li><a href="https://movement.com/loans/heloc">
+            <span class="p-t">HELOC</span>
+            <span class="p-d">Borrow against your home’s value for a renovation, debt consolidation, or a big expense. Your current mortgage rate won’t change.</span>
+          </a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="impact on-dark" aria-labelledby="impact-h">
+    <div class="wrap">
+      <div class="impact-head">
+        <h2 id="impact-h">Mortgages that mean more.</h2>
+        <div class="impact-copy">
+          <p>An Impact Lender guarantees that at least 10% of its profits go to lifting up communities. As the leading Impact Lender in the US, Movement gives nearly 50% of its profits.</p>
+          <p class="impact-links">
+            <a href="https://movement.com/impact-lending">How Impact Lending works</a>
+            <a href="https://movement.com/impact">See Movement’s impact</a>
+          </p>
+        </div>
+      </div>
+
+      <figure class="profit" id="profit">
+        <div class="row">
+          <p class="row-l"><span class="row-n">At least 10%</span><span class="row-t">What any Impact Lender must give</span></p>
+          <div class="strip" aria-hidden="true"><i class="b min"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i></div>
+        </div>
+        <div class="row row-movement">
+          <p class="row-l"><span class="row-n">Nearly 50%</span><span class="row-t">What Movement gives</span></p>
+          <div class="strip" aria-hidden="true"><i class="b on"></i><i class="b on"></i><i class="b on"></i><i class="b on"></i><i class="b on part"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i></div>
+        </div>
+        <div class="row axis" aria-hidden="true">
+          <span class="row-l"></span>
+          <div class="ticks"><span>0%</span><span>50%</span><span>100% of profits</span></div>
+        </div>
+        <figcaption>Each block is 10% of profits. Movement’s loans page puts its share at 40–50%, so the fifth block is striped.</figcaption>
+      </figure>
+
+      <div class="give">
+        <a href="https://movement.com/foundation">
+          <h3>Movement Foundation</h3>
+          <p>Read about the Foundation on movement.com.</p>
+        </a>
+        <a href="https://movementschools.com">
+          <h3>Movement Schools</h3>
+          <p>A free public charter school network.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="programs" aria-labelledby="prog-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="prog-h">Find a loan by what you want to do</h2>
+        <div>
+          <p>Not sure which one fits? A loan officer can help you choose.</p>
+          <a class="more" href="https://movement.com/loans">Compare all loan programs</a>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Buying a home</h3>
+        <ul>
+          <li>Conventional Purchase</li>
+          <li><a href="https://movement.com/loans/fha">FHA</a></li>
+          <li>VA</li>
+          <li><a href="https://movement.com/loans/usda">USDA</a></li>
+          <li>Condo</li>
+          <li>Jumbo</li>
+          <li>High Balance</li>
+          <li>Fannie Mae HomeReady®</li>
+          <li>Expanded Access Buy Now Sell Later</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Building or renovating</h3>
+        <ul>
+          <li>New Construction</li>
+          <li>Renovation</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Using your home’s value</h3>
+        <ul>
+          <li><a href="https://movement.com/loans/heloc">HELOC</a></li>
+          <li>Reverse Mortgage</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Investing in property</h3>
+        <ul>
+          <li>DSCR</li>
+          <li>Investor Plus</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Special programs</h3>
+        <ul>
+          <li>HomeRun SPCP</li>
+          <li>Movement Medical</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="calcs" aria-labelledby="calc-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="calc-h">Run the numbers first</h2>
+        <p>Free calculators on movement.com.</p>
+      </div>
+      <div class="calc-grid">
+        <a class="calc" href="https://movement.com/resources/mortgage-calculator">
+          <h3>Mortgage calculator</h3>
+          <p>Estimate a monthly payment.</p>
+        </a>
+        <a class="calc" href="https://movement.com/resources/affordability-calculator">
+          <h3>Affordability calculator</h3>
+          <p>See how much home fits your budget.</p>
+        </a>
+        <a class="calc" href="https://movement.com/resources/refinance-calculator">
+          <h3>Refinance calculator</h3>
+          <p>Compare your current loan with a new one.</p>
+        </a>
+        <a class="calc" href="https://movement.com/resources/buydown-calculator">
+          <h3>Buydown calculator</h3>
+          <p>See how buying down your rate changes your payment.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="talk" aria-labelledby="lo-h">
+    <div class="wrap talk-in">
+      <figure class="quote">
+        <blockquote>
+          <p>“This company was amazing from the beginning to the final closing process. You don’t feel like an unknown. They make you feel welcome and explain every step.”</p>
+        </blockquote>
+        <figcaption>Angela</figcaption>
+      </figure>
+      <div class="lo">
+        <h2 id="lo-h">Talk to a loan officer</h2>
+        <p>Ask your questions to a real person before you apply.</p>
+        <a class="btn btn-white" href="https://movement.com/loans#find-a-loan-officer">Find a loan officer</a>
+        <p class="call">Or call <a href="tel:+18773141499">877-314-1499</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot on-dark">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="mark" href="./">Movement <span>Mortgage</span></a>
+        <p>Mortgages that mean more.</p>
+        <p class="tel"><a href="tel:+18773141499">877-314-1499</a></p>
+      </div>
+      <nav aria-labelledby="f-loans">
+        <h2 id="f-loans">Loans</h2>
+        <ul>
+          <li><a href="https://movement.com/apply">Get approved</a></li>
+          <li><a href="https://movement.com/loans">All loan programs</a></li>
+          <li><a href="https://movement.com/loans/heloc">HELOC</a></li>
+          <li><a href="https://movement.com/loans/fha">FHA loans</a></li>
+          <li><a href="https://movement.com/loans/usda">USDA loans</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-calc">
+        <h2 id="f-calc">Calculators</h2>
+        <ul>
+          <li><a href="https://movement.com/resources/mortgage-calculator">Mortgage</a></li>
+          <li><a href="https://movement.com/resources/affordability-calculator">Affordability</a></li>
+          <li><a href="https://movement.com/resources/refinance-calculator">Refinance</a></li>
+          <li><a href="https://movement.com/resources/buydown-calculator">Buydown</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-yours">
+        <h2 id="f-yours">Your loan</h2>
+        <ul>
+          <li><a href="https://movement.com/paymymortgage">Pay my mortgage</a></li>
+          <li><a href="tel:+18559791084">Call loan servicing at <span class="nw">855-979-1084</span></a></li>
+          <li><a href="https://movement.com/contact">Contact us</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-co">
+        <h2 id="f-co">Company</h2>
+        <ul>
+          <li><a href="https://movement.com/about">About</a></li>
+          <li><a href="https://movement.com/impact">Impact</a></li>
+          <li><a href="https://movement.com/impact-lending">Impact Lending</a></li>
+          <li><a href="https://movement.com/foundation">Movement Foundation</a></li>
+          <li><a href="https://movementschools.com">Movement Schools</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="legal">
+      <div>
+        <p><strong>Movement Mortgage, LLC</strong><br>NMLS ID 39179<br>8024 Calvin Hall Road<br>Indian Land, SC 29707</p>
+        <p>Equal Housing Opportunity</p>
+      </div>
+      <div>
+        <p>This is not a loan commitment. Interest rates and products are subject to change without notice and may or may not be available at the time of loan commitment or lock-in. Borrowers must qualify at closing for all benefits.</p>
+        <p>For licensing information, go to: <a href="https://www.nmlsconsumeraccess.org/">www.nmlsconsumeraccess.org</a></p>
+        <p><a href="https://movement.com/legal">Legal</a></p>
+      </div>
+    </div>
+
+    <p class="foot-concept">Homepage redesign concept by John Cooper, <a href="../">JC Web Design</a>. Not affiliated with or endorsed by Movement Mortgage.</p>
+  </div>
+</footer>
+
+<script>
+  /* Fill the profit blocks once, when the chart scrolls into view. Without JS or with reduced motion, they show filled. */
+  (function () {
+    var f = document.getElementById('profit');
+    if (!f || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    f.classList.add('wait');
+    new IntersectionObserver(function (entries, obs) {
+      if (entries[0].isIntersecting) { f.classList.add('go'); obs.disconnect(); }
+    }, { threshold: 0.4 }).observe(f);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BluePrint Realty Company | Alabama real estate, Huntsville to the Gulf</title>
+<meta name="description" content="Independent Alabama real estate brokerage serving Greater Birmingham, Huntsville, Smith Lake and Baldwin County. Search homes, get your home's value, or talk to an agent.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo-navy.png" type="image/png">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Archivo"; src: url("../fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+  :root {
+    --bp: #0f3b73;        /* blueprint paper */
+    --navy: #012169;      /* BluePrint's own navy */
+    --line: rgba(255,255,255,.86);
+    --soft: #c9d8ee;      /* secondary text on blue */
+    --paper: #f5f7fa;
+    --ink: #0b1f3f;
+    --muted: #4a5a73;
+    --rule: #d6dde8;
+    --red: #e0473a;       /* redline: the one mark that says "here" */
+    --wide: 1200px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scrollbar-color: var(--navy) var(--paper); }
+  body { margin: 0; font: 400 17px/1.6 "Archivo", system-ui, sans-serif; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--navy); color: #fff; }
+  a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  h1, h2, h3 { margin: 0; font-stretch: 118%; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; text-wrap: balance; }
+  h2 { font-size: clamp(32px, 3.8vw, 48px); }
+  .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 32px; }
+  section { padding-block: 104px; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 54ch; margin: 18px 0 0; }
+
+  .sample { margin: 0; padding: 9px 16px; background: var(--ink); color: #dbe5f3; font-size: 14px; text-align: center; }
+  .sample a { color: #fff; }
+
+  /* Blueprint paper: fine 24px grid with a heavier line every 120px */
+  .blue { background-color: var(--bp); color: #fff;
+    background-image: linear-gradient(rgba(255,255,255,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.075) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; background-position: -1px -1px; }
+
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 20px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 750; font-stretch: 112%; font-size: 18px; letter-spacing: -.01em; }
+  .brand img { width: 46px; height: 46px; }
+  .top nav { display: flex; gap: 30px; font-weight: 600; font-size: 16px; }
+  .top nav a { text-decoration: none; color: var(--soft); transition: color .15s ease; }
+  .top nav a:hover { color: #fff; }
+  .call { font-weight: 700; font-size: 16px; text-decoration: none; padding: 10px 18px; border: 1px solid var(--line); white-space: nowrap; transition: background-color .15s ease, color .15s ease; }
+  .call:hover { background: #fff; color: var(--navy); }
+
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding-block: 40px 96px; }
+  .hero h1 { font-size: clamp(40px, 4.6vw, 66px); line-height: .98; letter-spacing: -.03em; max-width: 14ch; }
+  .hero .lead { color: var(--soft); font-size: 20px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; font: inherit; font-weight: 700; font-size: 17px; line-height: 1; padding: 17px 24px; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+  .btn-light { background: #fff; color: var(--navy); }
+  .btn-light:hover { background: var(--soft); }
+  .btn-line { border-color: var(--line); color: #fff; }
+  .btn-line:hover { background: rgba(255,255,255,.1); }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover { background: var(--bp); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 40px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(255,255,255,.22); list-style: none; color: var(--soft); font-size: 15px; }
+  .facts li { display: flex; gap: 8px; align-items: center; }
+  .facts svg { width: 16px; height: 16px; color: #fff; flex: none; }
+
+  .map { width: 100%; max-width: 460px; height: auto; justify-self: center; overflow: visible; }
+  .map .grat { stroke: rgba(255,255,255,.16); stroke-width: .6; stroke-dasharray: 2 4; }
+  .map .glab { fill: rgba(255,255,255,.5); font-size: 9px; font-variant-numeric: tabular-nums; }
+  .map .state { fill: rgba(255,255,255,.045); stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
+  .map .pin { fill: var(--bp); stroke: #fff; stroke-width: 1.6; }
+  .map .lab { fill: #fff; font-size: 12px; font-weight: 650; font-stretch: 108%; }
+  .map .sub { fill: var(--soft); font-size: 10px; font-weight: 500; }
+  .map .lead-line { stroke: rgba(255,255,255,.6); stroke-width: .8; fill: none; }
+  .map .dim { stroke: rgba(255,255,255,.75); stroke-width: .9; stroke-dasharray: 5 3; fill: none; }
+  .map .tick { stroke: #fff; stroke-width: 1.2; }
+  .map .dimlab { fill: #fff; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .map .dimbox { fill: var(--bp); stroke: rgba(255,255,255,.75); stroke-width: .8; }
+  .map .office { fill: none; stroke: var(--red); stroke-width: 2; }
+  .map .officelab { fill: #ffb3aa; font-size: 11px; font-weight: 700; }
+  @media (prefers-reduced-motion: no-preference) {
+    .map .state { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.2s cubic-bezier(.65,0,.35,1) .2s forwards; }
+    .map .marks { opacity: 0; animation: show .6s ease-out 1.9s forwards; }
+    .map .dim { stroke-dashoffset: 40; animation: march 1.2s ease-out 1.9s both; }
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes show { to { opacity: 1; } }
+  @keyframes march { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+
+  /* Areas: laid out like a drawing index, one row per region */
+  .areas ol { list-style: none; margin: 56px 0 0; padding: 0; border-top: 2px solid var(--navy); }
+  .areas li { display: grid; grid-template-columns: 88px minmax(220px, 1fr) 1.6fr; gap: 12px 36px; padding: 34px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+  .areas .ico { width: 72px; height: 72px; color: var(--navy); }
+  .areas h3 { font-size: 26px; }
+  .areas li p { margin: 8px 0 0; color: var(--muted); font-size: 16px; max-width: 36ch; }
+  .towns { display: flex; flex-wrap: wrap; gap: 8px 10px; align-content: start; padding-top: 4px; }
+  .towns a { font-size: 15px; font-weight: 600; text-decoration: none; padding: 7px 12px; border: 1px solid var(--rule); background: #fff; transition: border-color .15s ease, background-color .15s ease, color .15s ease; }
+  .towns a:hover { border-color: var(--navy); background: var(--navy); color: #fff; }
+  .towns a.all { border-color: var(--navy); color: var(--navy); }
+
+  .diff { background: var(--navy); color: #fff; }
+  .diff .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; }
+  .diff .lead { color: var(--soft); }
+  .diff dl { margin: 0; display: grid; gap: 0; }
+  .diff dl div { padding: 26px 0; border-top: 1px solid rgba(255,255,255,.22); }
+  .diff dl div:last-child { border-bottom: 1px solid rgba(255,255,255,.22); }
+  .diff dt { font-weight: 750; font-stretch: 112%; font-size: 21px; }
+  .diff dd { margin: 6px 0 0; color: var(--soft); max-width: 46ch; }
+
+  /* Founder: laid out like a drawing's title block */
+  .founder .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: start; }
+  .founder .story p { margin: 18px 0 0; max-width: 56ch; }
+  .founder .story p:first-of-type { font-size: 20px; line-height: 1.55; }
+  .founder blockquote { margin: 32px 0 0; padding: 0 0 0 22px; border-left: 3px solid var(--red); font-size: 19px; line-height: 1.5; max-width: 48ch; }
+  .founder blockquote cite { display: block; margin-top: 8px; font-size: 15px; font-style: normal; color: var(--muted); }
+  .titleblock { margin: 0; border: 2px solid var(--navy); background: #fff; display: grid; grid-template-columns: 1fr 1fr; }
+  .titleblock div { padding: 18px 20px; border-top: 1px solid var(--navy); }
+  .titleblock div:nth-child(even) { border-right: 1px solid var(--navy); }
+  .titleblock div.wide { grid-column: 1 / -1; border-right: 0; border-top: 0; background: var(--navy); color: #fff; }
+  .titleblock dt { font-size: 14px; color: var(--muted); }
+  .titleblock div.wide dt { color: var(--soft); }
+  .titleblock dd { margin: 4px 0 0; font-weight: 800; font-stretch: 115%; font-size: 26px; letter-spacing: -.01em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .willow { margin: 32px 0 0; display: grid; grid-template-columns: 200px 1fr; gap: 20px; align-items: center; }
+  .willow img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 30% 50%; border: 1px solid var(--rule); }
+  .willow figcaption { color: var(--muted); font-size: 16px; max-width: 30ch; }
+  .social { margin: 28px 0 0; }
+  .social h3 { font-size: 18px; font-stretch: 106%; }
+  .social ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+  .social a { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--rule); background: #fff; text-decoration: none; font-weight: 650; transition: border-color .15s ease; }
+  .social a:hover { border-color: var(--navy); }
+  .social svg { width: 22px; height: 22px; color: var(--navy); flex: none; }
+  .social small { margin-left: auto; color: var(--muted); font-weight: 500; font-size: 14px; }
+  .tb-note { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+  .paths .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 56px; }
+  .panel { background: #fff; border: 1px solid var(--rule); padding: 40px; position: relative; }
+  .panel::before, .panel::after { content: ""; position: absolute; width: 14px; height: 14px; border-color: var(--navy); border-style: solid; }
+  .panel::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .panel::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+  .panel h3 { font-size: 30px; }
+  .panel p { color: var(--muted); margin: 12px 0 0; max-width: 42ch; }
+  .panel ul { list-style: none; margin: 26px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+  .panel li a { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--rule); text-decoration: none; font-weight: 650; }
+  .panel li a:hover { color: var(--bp); }
+  .panel li svg { width: 18px; height: 18px; color: var(--navy); }
+  form.value { margin-top: 26px; display: grid; gap: 10px; }
+  form.value label { font-weight: 650; font-size: 15px; }
+  form.value .row { display: flex; gap: 10px; }
+  form.value input { flex: 1; min-width: 0; font: inherit; font-size: 17px; padding: 15px 16px; border: 1px solid #9aa8bd; background: var(--paper); color: var(--ink); caret-color: var(--red); border-radius: 0; }
+  form.value input::placeholder { color: #6b7a90; }
+  form.value input:focus { outline: 3px solid var(--red); outline-offset: 0; border-color: var(--navy); }
+  form.value small { color: var(--muted); font-size: 14px; }
+
+  .team { background: #fff; }
+  .team ul { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 40px 28px; }
+  .team img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--paper); border: 1px solid var(--rule); }
+  .team h3 { font-size: 18px; font-stretch: 106%; margin-top: 14px; letter-spacing: -.01em; }
+  .team .role { margin: 3px 0 0; color: var(--muted); font-size: 15px; line-height: 1.4; }
+  .team .reach { margin: 8px 0 0; display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
+  .team .reach a { color: var(--bp); overflow-wrap: anywhere; }
+  .team li.lender { grid-column: span 2; display: grid; grid-template-columns: minmax(140px, 200px) 1fr; gap: 24px; align-items: end; padding: 24px; background: var(--paper); border: 1px solid var(--rule); }
+  .team li.lender h3 { margin-top: 0; }
+  .team .tag { display: inline-block; font-size: 13px; font-weight: 700; color: var(--navy); border: 1px solid var(--navy); padding: 3px 8px; margin-bottom: 10px; }
+
+  .visit .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; }
+  .visit .lead { color: var(--soft); }
+  .visit address { font-style: normal; font-size: 22px; line-height: 1.45; font-weight: 600; }
+  .visit address span { display: block; color: var(--soft); font-size: 16px; font-weight: 500; margin-top: 10px; }
+
+  footer { background: var(--ink); color: #b7c3d6; font-size: 15px; padding-block: 40px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: center; }
+  footer img { width: 40px; height: 40px; vertical-align: middle; margin-right: 12px; }
+  footer strong { color: #fff; font-weight: 700; }
+
+  @media (max-width: 980px) {
+    section { padding-block: 80px; }
+    .top nav { display: none; }
+    .hero .wrap { grid-template-columns: 1fr; padding-bottom: 72px; }
+    .map { max-width: 400px; }
+    .areas li { grid-template-columns: 64px 1fr; }
+    .areas .ico { width: 56px; height: 56px; }
+    .towns { grid-column: 1 / -1; }
+    .diff .wrap, .visit .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .paths .grid2 { grid-template-columns: 1fr; }
+    .founder .wrap { grid-template-columns: 1fr; gap: 40px; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding-inline: 20px; }
+    .brand span { font-size: 16px; }
+    .brand img { width: 38px; height: 38px; }
+    .call { padding: 9px 12px; font-size: 15px; }
+    .call b { display: none; }
+    .hero .lead { font-size: 18px; }
+    .btn { width: 100%; justify-content: center; }
+    .panel { padding: 28px 22px; }
+    form.value .row { flex-direction: column; }
+    .team ul { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
+    .team li.lender { grid-template-columns: 1fr; }
+    .team li.lender img { max-width: 220px; }
+    .visit address { font-size: 19px; }
+    .titleblock dd { font-size: 22px; }
+    .titleblock div { padding: 14px; }
+    .willow { grid-template-columns: 120px 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<p class="sample"><strong>Sample redesign</strong> made for BluePrint Realty Company by John Cooper, <a href="../">JC Web Design</a>. Search, listings and home values open the live BluePrint site.</p>
+
+<div class="blue">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo-white.png" width="192" height="192" alt=""><span>BluePrint Realty Company</span></a>
+    <nav aria-label="Sections"><a href="#areas">Areas</a><a href="#founder">About</a><a href="#buy-sell">Buy &amp; sell</a><a href="#team">Agents</a><a href="#visit">Contact</a></nav>
+    <a class="call" href="tel:+12515839728"><b>Call </b>(251) 583-9728</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Your Alabama home, from Huntsville to the Gulf.</h1>
+      <p class="lead">An independent brokerage with agents rooted in Greater Birmingham, Smith Lake, Huntsville and Baldwin County. We treat every client like family.</p>
+      <div class="actions">
+        <a class="btn btn-light" href="https://www.blueprintrealtycompany.com/search/results/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search homes for sale</a>
+        <a class="btn btn-line" href="#buy-sell">What's my home worth?</a>
+      </div>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Independent brokerage</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>11 local agents</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Free consultation</li>
+      </ul>
+    </div>
+
+    <svg class="map" viewBox="0 0 348 520" role="img" aria-label="Map of Alabama showing where BluePrint works: Huntsville, Smith Lake, Greater Birmingham with the office in Pelham, and Baldwin County on the Gulf Coast. Huntsville to Gulf Shores is about 316 miles in a straight line.">
+      <g aria-hidden="true">
+        <path class="grat" d="M10 125H338M10 225H338M10 325H338M10 425H338M73 18V512M157 18V512M241 18V512M325 18V512"/>
+        <text class="glab" x="10" y="122">34°N</text>
+        <text class="glab" x="10" y="222">33°N</text>
+        <text class="glab" x="10" y="322">32°N</text>
+        <text class="glab" x="10" y="422">31°N</text>
+        <text class="glab" x="76" y="16">88°W</text>
+        <text class="glab" x="160" y="16">87°W</text>
+        <text class="glab" x="244" y="16">86°W</text>
+      </g>
+      <path class="state" pathLength="1" d="M56.2 25.4 L274.2 26.6 L309.5 238.8 L318.3 265.0 L326.7 285.0 L320.0 312.0 L313.2 336.0 L319.1 365.0 L314.9 398.0 L324.8 425.0 L106.8 425.2 L116.7 465.0 L120.9 484.0 L113.5 496.7 L98.2 500.0 L78.9 502.0 L71.3 502.5 L79.7 487.0 L84.8 473.0 L79.7 460.0 L73.0 453.0 L68.0 463.0 L66.3 480.0 L63.8 489.0 L52.0 487.0 L39.4 488.0 L33.5 336.0 L56.2 25.4 Z"/>
+      <path class="dim" d="M191.8 52 L98.2 500.4"/>
+      <g class="marks">
+        <path class="tick" d="M185.9 50.8 L197.7 53.2 M92.3 499.2 L104.1 501.6"/>
+        <rect class="dimbox" x="118" y="300" width="62" height="20"/>
+        <text class="dimlab" x="149" y="314" text-anchor="middle">316 mi</text>
+
+        <circle class="pin" cx="191.8" cy="52" r="4.5"/>
+        <text class="lab" x="202" y="56">Huntsville</text>
+
+        <circle class="pin" cx="148.6" cy="125" r="4.5"/>
+        <text class="lab" x="138" y="122" text-anchor="end">Smith Lake</text>
+        <text class="sub" x="138" y="135" text-anchor="end">Cullman County</text>
+
+        <circle class="pin" cx="173.6" cy="172.9" r="4.5"/>
+        <text class="lab" x="184" y="166">Greater</text>
+        <text class="lab" x="184" y="179">Birmingham</text>
+
+        <circle class="office" cx="173" cy="196.4" r="8"/>
+        <circle cx="173" cy="196.4" r="2.6" fill="#fff"/>
+        <path class="lead-line" d="M181 199 L198 206"/>
+        <text class="officelab" x="201" y="210">Our office, Pelham</text>
+
+        <circle class="pin" cx="98.2" cy="500.4" r="4.5"/>
+        <circle class="pin" cx="81.1" cy="472.7" r="3.5"/>
+        <circle class="pin" cx="109.3" cy="495.6" r="3.5"/>
+        <path class="lead-line" d="M114 490 L150 462"/>
+        <text class="lab" x="153" y="462">Baldwin County</text>
+        <text class="sub" x="153" y="475">Gulf Shores, Orange Beach, Fairhope</text>
+      </g>
+    </svg>
+  </div>
+</section>
+</div>
+
+<main>
+<section class="areas" id="areas">
+  <div class="wrap">
+    <h2>Where we work</h2>
+    <p class="lead">Pick a town to see every home for sale there right now.</p>
+    <ol>
+      <li>
+        <svg class="ico" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M8 62h56"/><path d="M14 62V40l10-8 10 8v22"/><path d="M34 62V44l9-7 9 7v18"/><path d="M52 62V36l6-5 6 5v26" opacity=".55"/><path d="M21 62v-9h6v9M40 50h6v6h-6z"/></svg>
+        <div><h3>Greater Birmingham</h3><p>Home base. Our office is in Pelham, and our agents live and work across the metro.</p></div>
+        <div class="towns">
+          <a href="https://www.blueprintrealtycompany.com/listings/city/Hoover/">Hoover</a>
+          <a href="https://www.blueprintrealtycompany.com/listings/city/Pelham/">Pelham</a>
+          <a href="https://www.blueprintrealtycompany.com/listings/city/Alabaster/">Alabaster</a>
+          <a href="https://www.blueprintrealtycompany.com/listings/city/Vestavia-Hills/">Vestavia Hills</a>
+          <a href="https://www.blueprintrealtycompany.com/listings/city/Mountain-Brook/">Mountain Brook</a>
+          <a href="https://www.blueprintrealtycompany.com/listings/city/Homewood/">Homewood</a>
+          <a href="https://www.blueprintrealtycompany.com/listings/city/Trussville/">Trussville</a>
+          <a href="https://www.blueprintrealtycompany.com/listings/city/Gardendale/">Gardendale</a>
+          <a href="https://www.blueprintrealtycompany.com/listings/subdivision/Ross-Bridge/">Ross Bridge</a>
+          <a href="https://www.blueprintrealtycompany.com/listings/subdivision/Greystone/">Greystone</a>
+          <a href="https://www.blueprintrealtycompany.com/listings/subdivision/Lake-Cyrus/">Lake Cyrus</a>
+          <a href="https://www.blueprintrealtycompany.com/listings/subdivision/Liberty-Park/">Liberty Park</a>
+        </div>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M36 6c5 6 7 13 7 22v22H29V28c0-9 2-16 7-22z"/><path d="M29 38l-7 8v8l7-4M43 38l7 8v8l-7-4"/><path d="M33 50v8M39 50v8M36 50v12"/><circle cx="36" cy="24" r="3"/><path d="M8 66h56" opacity=".55"/></svg>
+        <div><h3>Huntsville and North Alabama</h3><p>From the Rocket City to Madison and Harvest, close to Research Park and the arsenal.</p></div>
+        <div class="towns">
+          <a href="https://www.blueprintrealtycompany.com/listings/city/Huntsville/">Huntsville</a>
+          <a href="https://www.blueprintrealtycompany.com/listings/city/Madison/">Madison</a>
+          <a href="https://www.blueprintrealtycompany.com/listings/county/Madison/">Madison County</a>
+        </div>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 50c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 10-4 5 4 6 4"/><path d="M8 60c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 10-4 5 4 6 4" opacity=".55"/><path d="M14 42h30M18 42v8M40 42v8"/><path d="M50 40V18l10 12H50"/><path d="M48 42h16"/></svg>
+        <div><h3>Smith Lake and Cullman County</h3><p>Lake houses, lots and weekend places on one of the clearest lakes in the state.</p></div>
+        <div class="towns">
+          <a href="https://www.blueprintrealtycompany.com/listings/county/Cullman/">Cullman County</a>
+          <a href="https://www.blueprintrealtycompany.com/listings/city/Cullman/">Cullman</a>
+        </div>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="52" cy="20" r="7"/><path d="M8 50c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 10-4 5 4 6 4"/><path d="M8 60c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 10-4 5 4 6 4" opacity=".55"/><path d="M22 44V22M12 26c3-6 17-6 20 0M22 22c-4 0-8 2-10 4"/></svg>
+        <div><h3>Baldwin County and the Gulf Coast</h3><p>Beach condos, bay homes and everything in between, from Fairhope down to Orange Beach.</p></div>
+        <div class="towns">
+          <a href="https://www.blueprintrealtycompany.com/listings/city/Gulf-Shores/">Gulf Shores</a>
+          <a href="https://www.blueprintrealtycompany.com/listings/city/Orange-Beach/">Orange Beach</a>
+          <a href="https://www.blueprintrealtycompany.com/listings/city/Fairhope/">Fairhope</a>
+          <a href="https://www.blueprintrealtycompany.com/listings/city/Daphne/">Daphne</a>
+          <a class="all" href="https://www.blueprintrealtycompany.com/listings/county/Baldwin/">All of Baldwin County</a>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="diff">
+  <div class="wrap">
+    <div>
+      <h2>The BluePrint difference</h2>
+      <p class="lead">We're more than real estate agents. We're your partners for buying or selling anywhere in Alabama.</p>
+    </div>
+    <dl>
+      <div><dt>Independent, so we work for you</dt><dd>No franchise rules and no outside quotas. We advocate fiercely for your best interests and nobody else's.</dd></div>
+      <div><dt>Local all over the state</dt><dd>From the tech hub of Huntsville to the shores of the Gulf, our agents are rooted in the communities they serve.</dd></div>
+      <div><dt>Family first</dt><dd>We treat every client like family and build relationships on trust and transparency, long after closing day.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="founder" id="founder">
+  <div class="wrap">
+    <div class="story">
+      <h2>Meet Jason Will, founder and broker</h2>
+      <p>Jason was born and raised in Fairhope, earned his degree at Auburn, and taught special education before he ever sold a house.</p>
+      <p>He has been licensed since 2004. In 2014 he founded his own brokerage, JWRE, and he has spent years training and coaching other agents. BluePrint is where that work comes together: an independent team that covers the state, with Jason as broker.</p>
+      <p>His happy place is Smith Lake, which is why lake property is one of the things this team knows best. On the trails, his English bulldog Willow leads the way.</p>
+      <figure class="willow"><img src="img/willow.jpg" width="800" height="643" alt="Willow, Jason's white and brown English bulldog" loading="lazy"><figcaption>Willow, Jason's English bulldog and trail boss.</figcaption></figure>
+      <blockquote>“Success isn't defined by profit, but by the lives we impact through stellar customer service and unwavering advocacy.”<cite>Jason Will</cite></blockquote>
+      <div class="actions"><a class="btn btn-navy" href="tel:+12515839728">Call or text Jason, (251) 583-9728</a></div>
+    </div>
+    <div>
+    <dl class="titleblock" aria-label="Jason Will at a glance">
+      <div class="wide"><dt>Broker and owner</dt><dd>Jason Will</dd></div>
+      <div><dt>Licensed since</dt><dd>2004</dd></div>
+      <div><dt>Founded JWRE</dt><dd>2014</dd></div>
+      <div><dt>Homes sold, last 5 years</dt><dd>67</dd></div>
+      <div><dt>Sales volume, last 5 years</dt><dd>$29.3M</dd></div>
+    </dl>
+      <p class="tb-note">Sales figures from Jason's Homes.com profile, December 2026.</p>
+      <div class="social">
+        <h3>Follow along</h3>
+        <ul>
+          <li><a href="https://www.tiktok.com/@blueprintrealtyco"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.3 1.9 3.8 4.1 4v3.1c-1.5 0-2.9-.4-4.1-1.2v6.3c0 3.2-2.5 5.8-5.8 5.8S5 18.4 5 15.2s2.6-5.8 5.8-5.8c.3 0 .6 0 .9.1v3.2a2.7 2.7 0 1 0 1.8 2.5V3z"/></svg>TikTok<small>@blueprintrealtyco</small></a></li>
+          <li><a href="https://www.instagram.com/blueprintrealtyco/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Instagram<small>@blueprintrealtyco</small></a></li>
+          <li><a href="https://www.facebook.com/blueprintrealtycompany/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg>Facebook<small>BluePrint Realty Company</small></a></li>
+          <li><a href="https://www.instagram.com/jasonwillsell/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Jason on Instagram<small>@jasonwillsell</small></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="paths" id="buy-sell">
+  <div class="wrap">
+    <h2>Buying or selling?</h2>
+    <div class="grid2">
+      <div class="panel">
+        <h3>Buying</h3>
+        <p>Search every home for sale in the areas we cover, save the searches you like, and get a local agent on your side from the first showing.</p>
+        <ul>
+          <li><a href="https://www.blueprintrealtycompany.com/search/results/">Search all homes for sale <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="https://www.blueprintrealtycompany.com/search/advanced_search/">Advanced search: price, beds, acreage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="https://www.blueprintrealtycompany.com/search/market_report_search/">Market reports by area <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Selling</h3>
+        <p>Find out what your home could sell for, then talk it through with an agent who knows your neighborhood.</p>
+        <form class="value" action="https://www.blueprintrealtycompany.com/cma/property-valuation/" method="get">
+          <label for="addr">Your home's address</label>
+          <div class="row">
+            <input id="addr" name="s" type="text" autocomplete="street-address" placeholder="123 Main St, Hoover" required>
+            <button class="btn btn-navy" type="submit">Get my home value</button>
+          </div>
+          <small>Free, and it opens BluePrint's home value tool.</small>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="wrap">
+    <h2>Meet the agents</h2>
+    <p class="lead">Eleven agents across the state, plus a preferred lender who can get you pre-approved before you fall in love with a house.</p>
+    <ul>
+      <li><img src="img/team/rodrigo.jpg" width="320" height="400" alt="Rodrigo Cisneros" loading="lazy"><h3>Rodrigo Cisneros</h3><p class="role">Greater Birmingham REALTOR®</p><p class="reach"><a href="mailto:rodrigo_cisneros@gmail.com">Email Rodrigo</a></p></li>
+      <li><img src="img/team/jorge.jpg" width="320" height="400" alt="Jorge Ochoa" loading="lazy"><h3>Jorge Ochoa</h3><p class="role">Agent</p><p class="reach"><a href="mailto:jorgeochoa231@outlook.com">Email Jorge</a></p></li>
+      <li><img src="img/team/blake.jpg" width="320" height="400" alt="Blake Ray" loading="lazy"><h3>Blake Ray</h3><p class="role">Birmingham and Baldwin County REALTOR®</p><p class="reach"><a href="mailto:blakedray8414@gmail.com">Email Blake</a></p></li>
+      <li><img src="img/team/samantha.jpg" width="320" height="400" alt="Samantha Villanueva" loading="lazy"><h3>Samantha Villanueva</h3><p class="role">Baldwin County Real Estate Specialist</p><p class="reach"><a href="mailto:samanthav1029@gmail.com">Email Samantha</a></p></li>
+      <li><img src="img/team/alex.jpg" width="320" height="400" alt="Alex Ruiz" loading="lazy"><h3>Alex Ruiz</h3><p class="role">REALTOR®</p><p class="reach"><a href="mailto:alexiraheta6@gmail.com">Email Alex</a></p></li>
+      <li><img src="img/team/susan.jpg" width="320" height="400" alt="Susan Enns" loading="lazy"><h3>Susan Enns</h3><p class="role">Birmingham REALTOR®</p><p class="reach"><a href="mailto:susanenns305@gmail.com">Email Susan</a></p></li>
+      <li><img src="img/team/chris.jpg" width="320" height="400" alt="Chris Mallery" loading="lazy"><h3>Chris Mallery</h3><p class="role">Agent</p><p class="reach"><a href="tel:+12058212751">(205) 821-2751</a><a href="mailto:chrismalleryrealtor@gmail.com">Email Chris</a></p></li>
+      <li><img src="img/team/erin.jpg" width="320" height="400" alt="Erin Martinez" loading="lazy"><h3>Erin Martinez</h3><p class="role">Agent</p><p class="reach"><a href="tel:+12512788114">(251) 278-8114</a><a href="mailto:erinsalesagent@gmail.com">Email Erin</a></p></li>
+      <li><img src="img/team/jaylen.jpg" width="320" height="400" alt="Jaylen Cook" loading="lazy"><h3>Jaylen Cook</h3><p class="role">Agent</p><p class="reach"><a href="mailto:jaylen.cook@gmail.com">Email Jaylen</a></p></li>
+      <li><img src="img/team/jennifer.jpg" width="320" height="400" alt="Jennifer Barrera" loading="lazy"><h3>Jennifer Barrera</h3><p class="role">Agent</p><p class="reach"><a href="tel:+12052760374">(205) 276-0374</a><a href="mailto:jennibrealtor@gmail.com">Email Jennifer</a></p></li>
+      <li><img src="img/team/inesa.jpg" width="320" height="400" alt="Inesa Moriarty" loading="lazy"><h3>Inesa Moriarty</h3><p class="role">Agent</p><p class="reach"><a href="tel:+12566945397">(256) 694-5397</a><a href="mailto:inesamoriarty@gmail.com">Email Inesa</a></p></li>
+      <li class="lender">
+        <img src="img/team/diana-movement.jpg" width="320" height="400" alt="Diana Will" loading="lazy">
+        <div>
+          <span class="tag">Preferred lender</span>
+          <h3>Diana Will</h3>
+          <p class="role">Loan Officer, Movement Mortgage. NMLS #1740691</p>
+          <p class="reach"><a href="tel:+12515081336">(251) 508-1336</a><a href="../diana-will/">Get pre-approved with Diana</a></p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="visit blue" id="visit">
+  <div class="wrap">
+    <div>
+      <h2>Ready to find your place in Alabama?</h2>
+      <p class="lead">Call or stop by for a free consultation. We'll make your move simple, start to finish.</p>
+      <div class="actions">
+        <a class="btn btn-light" href="tel:+12515839728">Call (251) 583-9728</a>
+        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=1974+Chandalar+Drive+Suite+E+Pelham+AL+35124">Get directions</a>
+      </div>
+    </div>
+    <address>BluePrint Realty Company<br>1974 Chandalar Drive, Suite E<br>Pelham, AL 35124<span>Serving Huntsville to the Gulf Coast</span></address>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><img src="img/logo-white.png" width="192" height="192" alt=""><strong>BluePrint Realty Company</strong> &copy; 2026. Equal Housing Opportunity.</p>
+    <p><a href="https://www.tiktok.com/@blueprintrealtyco">TikTok</a> &nbsp; <a href="https://www.instagram.com/blueprintrealtyco/">Instagram</a> &nbsp; <a href="https://www.facebook.com/blueprintrealtycompany/">Facebook</a></p>
+    <p>Sample redesign by <a href="../">JC Web Design</a></p>
+  </div>
+</footer>
+</body>
+</html>

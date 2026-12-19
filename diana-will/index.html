@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diana Will | Loan Officer, Movement Mortgage | Hoover, AL</title>
+<meta name="description" content="Diana Will is a loan officer with Movement Mortgage in Hoover, Alabama, licensed in Alabama, Florida, Georgia and Tennessee. Buy, refinance or use your home's equity.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Albert Sans"; src: url("../fonts/albert-sans.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+  :root {
+    --red: #e40707;        /* Movement red */
+    --red-dark: #b80505;
+    --ink: #161616;
+    --muted: #55595f;
+    --mist: #f2f3f4;       /* matches the studio backdrop in Diana's portrait */
+    --line: #dfe1e4;
+    --blush: #fdecec;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 400 17px/1.6 "Albert Sans", system-ui, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--red); color: #fff; }
+  a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  h1, h2, h3 { margin: 0; letter-spacing: -.025em; line-height: 1.05; text-wrap: balance; }
+  h2 { font-size: clamp(32px, 3.6vw, 46px); font-weight: 800; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+  section { padding-block: 100px; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 52ch; margin: 16px 0 0; }
+
+  .sample { margin: 0; padding: 9px 16px; background: var(--ink); color: #d9d9d9; font-size: 14px; text-align: center; }
+  .sample a { color: #fff; }
+
+  .top { border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 16px; }
+  .who { line-height: 1.2; text-decoration: none; }
+  .who b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+  .who span { font-size: 14px; color: var(--muted); }
+  .top nav { display: flex; gap: 28px; font-size: 16px; font-weight: 600; }
+  .top nav a { text-decoration: none; color: var(--muted); transition: color .15s ease; }
+  .top nav a:hover { color: var(--ink); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: inherit; font-weight: 700; font-size: 17px; line-height: 1; padding: 17px 26px; border-radius: 999px; text-decoration: none; border: 2px solid transparent; transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .15s ease; }
+  .btn:active { transform: translateY(1px); }
+  .btn-red { background: var(--red); color: #fff; }
+  .btn-red:hover { background: var(--red-dark); }
+  .btn-line { border-color: var(--ink); color: var(--ink); }
+  .btn-line:hover { background: var(--ink); color: #fff; }
+  .btn-sm { padding: 11px 18px; font-size: 15px; }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding-block: 56px 80px; }
+  .role { margin: 0 0 14px; font-size: 18px; font-weight: 600; color: var(--red); }
+  .hero h1 { font-size: clamp(56px, 7.4vw, 104px); font-weight: 850; letter-spacing: -.045em; line-height: .92; }
+  .hero .lead { font-size: 21px; color: var(--ink); margin-top: 24px; max-width: 30em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .stars { display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; text-decoration: none; }
+  .stars svg { width: 104px; height: 20px; color: var(--red); }
+  .stars span { font-size: 16px; color: var(--muted); }
+  .stars b { color: var(--ink); }
+  .stars:hover span { text-decoration: underline; }
+  .portrait { position: relative; margin: 0; }
+  .portrait img { display: block; width: 100%; height: auto; border-radius: 24px; background: var(--mist); }
+  .portrait::before { content: ""; position: absolute; inset: 28px -18px -18px 28px; border-radius: 24px; background: var(--red); z-index: -1; }
+  .badge { position: absolute; left: -22px; bottom: 32px; background: #fff; border-radius: 16px; padding: 14px 18px; box-shadow: 0 18px 40px -18px rgba(0,0,0,.35); font-size: 14px; line-height: 1.35; }
+  .badge b { display: block; font-size: 16px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .portrait::before { animation: slide .9s cubic-bezier(.2,.8,.2,1) .15s both; }
+    @keyframes slide { from { transform: translate(-28px, -28px); } }
+  }
+
+  .paths { background: var(--mist); }
+  .paths ul { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .paths li { background: #fff; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; }
+  .paths h3 { font-size: 26px; font-weight: 800; }
+  .paths p { color: var(--muted); margin: 10px 0 24px; flex: 1; }
+  .paths .links { display: flex; flex-direction: column; gap: 6px; }
+  .paths .links a { font-weight: 700; }
+  .paths .links a:first-child { color: var(--red); }
+  .paths svg.ico { width: 44px; height: 44px; color: var(--red); margin-bottom: 18px; }
+
+  .steps ol { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: step; position: relative; }
+  .steps ol::before { content: ""; position: absolute; top: 23px; left: 24px; right: 24px; height: 2px; background: repeating-linear-gradient(90deg, var(--red) 0 8px, transparent 8px 14px); }
+  .steps li { counter-increment: step; position: relative; }
+  .steps li::before { content: counter(step); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; border: 2px solid var(--red); color: var(--red); font-weight: 800; font-size: 20px; position: relative; }
+  .steps li:last-child::before { background: var(--red); color: #fff; }
+  .steps h3 { font-size: 21px; font-weight: 800; margin-top: 20px; }
+  .steps p { color: var(--muted); margin: 8px 0 0; font-size: 16px; }
+
+  .loans { border-top: 1px solid var(--line); }
+  .loans .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; }
+  .loans dl { margin: 0; }
+  .loans dl div { display: grid; grid-template-columns: 220px 1fr; gap: 20px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .loans dl div:last-child { border-bottom: 1px solid var(--line); }
+  .loans dt { font-weight: 800; font-size: 18px; }
+  .loans dd { margin: 0; color: var(--muted); }
+  .loans .more { margin-top: 24px; font-weight: 700; color: var(--red); display: inline-block; }
+
+  .reviews { background: var(--ink); color: #fff; }
+  .reviews .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; }
+  .score { display: flex; align-items: baseline; gap: 16px; }
+  .score b { font-size: 88px; font-weight: 850; letter-spacing: -.05em; line-height: 1; }
+  .score span { color: #c9c9c9; font-size: 17px; line-height: 1.4; }
+  .reviews ul { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .reviews figure { margin: 0; height: 100%; padding: 28px; border-radius: 20px; background: #232323; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+  .reviews blockquote { margin: 0; font-size: 18px; line-height: 1.55; }
+  .reviews figcaption { color: #bdbdbd; font-size: 15px; }
+  .reviews figcaption b { color: #fff; }
+  .reviews .src { margin: 24px 0 0; color: #a9a9a9; font-size: 14px; }
+  .reviews .src a { color: #fff; }
+
+  .partner .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card { border-radius: 24px; padding: 40px; }
+  .card h2 { font-size: clamp(28px, 2.8vw, 36px); }
+  .card p { margin: 14px 0 0; max-width: 44ch; }
+  .card.bp { background: #012169; color: #fff; }
+  .card.bp p { color: #d3dcef; }
+  .card.bp a { color: #fff; font-weight: 700; display: inline-block; margin-top: 22px; }
+  .card.impact { background: var(--blush); }
+  .card.impact p { color: #4d3434; }
+  .card.impact a { color: var(--red-dark); font-weight: 700; display: inline-block; margin-top: 22px; }
+  .meter { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-top: 24px; max-width: 360px; }
+  .meter i { height: 26px; border-radius: 5px; background: rgba(228,7,7,.16); }
+  .meter i.on { background: var(--red); }
+  .meter-key { font-size: 14px; color: #6b4b4b; margin-top: 8px; }
+
+  .contact { background: var(--mist); }
+  .contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .contact dl { margin: 0; display: grid; gap: 18px; }
+  .contact dt { font-size: 14px; color: var(--muted); }
+  .contact dd { margin: 2px 0 0; font-size: 21px; font-weight: 700; }
+  .contact dd a { text-decoration: none; }
+  .contact dd a:hover { text-decoration: underline; }
+
+  footer { padding-block: 40px 56px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
+  footer p { margin: 0 0 10px; max-width: 110ch; }
+  footer .eho { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); }
+  footer .eho svg { width: 22px; height: 22px; }
+
+  @media (max-width: 960px) {
+    section { padding-block: 76px; }
+    .top nav { display: none; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 48px; padding-top: 40px; }
+    .portrait { max-width: 440px; margin-left: 18px; }
+    .paths ul, .reviews ul { grid-template-columns: 1fr; }
+    .steps ol { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+    .steps ol::before { display: none; }
+    .loans .wrap, .partner .wrap, .contact .wrap { grid-template-columns: 1fr; gap: 36px; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding-inline: 20px; }
+    .top .btn-sm { padding: 10px 14px; }
+    .hero .lead { font-size: 19px; }
+    .actions .btn { width: 100%; }
+    .badge { left: -14px; bottom: 20px; }
+    .steps ol { grid-template-columns: 1fr; }
+    .loans dl div { grid-template-columns: 1fr; gap: 4px; }
+    .card { padding: 30px 24px; }
+    .score b { font-size: 72px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<p class="sample"><strong>Sample website</strong> made for Diana Will by John Cooper, <a href="../">JC Web Design</a>. Applications, calculators and reviews open on movement.com.</p>
+
+<header class="top">
+  <div class="wrap">
+    <a class="who" href="#top"><b>Diana Will</b><span>Movement Mortgage</span></a>
+    <nav aria-label="Sections"><a href="#goals">Loans</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
+    <a class="btn btn-red btn-sm" href="https://easyapp.movement.com/apply/create_profile?userid=10101054">Apply</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="role">Loan Officer at Movement Mortgage</p>
+      <h1>Diana Will</h1>
+      <p class="lead">Home loans for buyers and homeowners in Alabama, Florida, Georgia and Tennessee. One person to call, from your first question to closing day.</p>
+      <div class="actions">
+        <a class="btn btn-red" href="https://easyapp.movement.com/apply/create_profile?userid=10101054">Start my application</a>
+        <a class="btn btn-line" href="tel:+12515081336"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>(251) 508-1336</a>
+      </div>
+      <a class="stars" href="https://movement.com/lo/diana-will/reviews">
+        <svg viewBox="0 0 104 20" aria-hidden="true"><g fill="currentColor"><path id="st" d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/><use href="#st" x="21"/><use href="#st" x="42"/><use href="#st" x="63"/><use href="#st" x="84"/></g></svg>
+        <span><b>5.0</b> from 67 reviews</span>
+      </a>
+    </div>
+    <figure class="portrait">
+      <img src="img/diana.jpg" width="800" height="1000" alt="Diana Will, smiling, in a light blue blazer">
+      <figcaption class="badge"><b>NMLS #1740691</b>Hoover, Alabama office</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="paths" id="goals">
+  <div class="wrap">
+    <h2>What are you hoping to do?</h2>
+    <ul>
+      <li>
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 22 24 7l18 15"/><path d="M11 18v23h26V18"/><path d="M20 41V29h8v12"/></svg>
+        <h3>Buy a home</h3>
+        <p>Get pre-approved so you know your budget before you start touring, then shop with a letter that sellers take seriously.</p>
+        <div class="links"><a href="https://easyapp.movement.com/apply/create_profile?userid=10101054">Get pre-approved</a><a href="https://movement.com/resources/affordability-calculator">How much home can I afford?</a></div>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M38 18a15 15 0 0 0-27-4"/><path d="M10 6v8h8"/><path d="M10 30a15 15 0 0 0 27 4"/><path d="M38 42v-8h-8"/></svg>
+        <h3>Refinance</h3>
+        <p>Lower your payment, change your term, or take cash out. Diana will run the numbers with you so you can see if it's worth it.</p>
+        <div class="links"><a href="https://easyapp.movement.com/apply/create_profile?userid=10101054">Start a refinance</a><a href="https://movement.com/resources/refinance-calculator">Refinance calculator</a></div>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 22 24 7l18 15"/><path d="M11 18v23h26V18"/><path d="M24 23v12M19 27.5c0-2 2-3 5-3s5 1 5 3-2 2.5-5 3-5 1-5 3 2 3 5 3 5-1 5-3"/></svg>
+        <h3>Use your home's equity</h3>
+        <p>A HELOC lets you borrow against your home's value for a renovation, debt consolidation or a big expense. Your current mortgage rate won't change.</p>
+        <div class="links"><a href="https://movement.com/loans/heloc">See how a HELOC works</a><a href="tel:+12515081336">Ask Diana about it</a></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="steps" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">Four steps from first call to keys.</p>
+    <ol>
+      <li><h3>Talk it through</h3><p>Call or text Diana about your plans. She'll tell you what you'll need and which loans fit.</p></li>
+      <li><h3>Apply online</h3><p>Fill out the secure application from your phone or computer, whenever it suits you.</p></li>
+      <li><h3>Get pre-approved</h3><p>Know your budget and make offers with confidence. Diana works alongside your agent.</p></li>
+      <li><h3>Close and move in</h3><p>Diana keeps you updated until you sign and get the keys.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="loans">
+  <div class="wrap">
+    <div>
+      <h2>Loans Diana can walk you through</h2>
+      <p class="lead">Not sure which one is right? That's what the first call is for.</p>
+      <a class="more" href="https://movement.com/loans">See every Movement loan program</a>
+    </div>
+    <dl>
+      <div><dt>Buying a home</dt><dd>Conventional, FHA, VA, USDA, Fannie Mae HomeReady®, condo, high balance and jumbo loans</dd></div>
+      <div><dt>Building or fixing up</dt><dd>New construction and renovation loans</dd></div>
+      <div><dt>Using your equity</dt><dd>HELOC and reverse mortgage</dd></div>
+      <div><dt>Investing</dt><dd>DSCR and Investor Plus loans for rental property</dd></div>
+      <div><dt>Special programs</dt><dd>Movement Medical, Expanded Access Buy Now Sell Later, and HomeRun SPCP</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="head">
+      <h2>What homebuyers say</h2>
+      <p class="score"><b>5.0</b><span>out of 5<br>from 67 reviews</span></p>
+    </div>
+    <ul>
+      <li><figure><blockquote>“Movement is an amazing company to work with. Got me to closing efficiently and quickly. The entire process was a breeze. Highly recommend.”</blockquote><figcaption><b>Cristina R.</b>, homebuyer, October 2022</figcaption></figure></li>
+      <li><figure><blockquote>“Highly recommend! Great communication and quick processing. Couldn't have asked for a better experience.”</blockquote><figcaption><b>Jerry H.</b>, homebuyer, August 2022</figcaption></figure></li>
+      <li><figure><blockquote>“Communication was excellent. I was constantly updated on my loans status by a team member. If I had any questions or concerns they were answered in a timely manner. Thank you to my Movement Mortgage team for making a complicated process easy.”</blockquote><figcaption><b>Doreen R.</b>, homebuyer, April 2022</figcaption></figure></li>
+    </ul>
+    <p class="src">Reviews as shown on <a href="https://movement.com/lo/diana-will/reviews">Diana's Movement page</a>.</p>
+  </div>
+</section>
+
+<section class="partner">
+  <div class="wrap">
+    <div class="card bp">
+      <h2>Preferred lender for BluePrint Realty Company</h2>
+      <p>Buying with a BluePrint agent? Diana is the team's preferred lender, so your agent and your lender are already working together.</p>
+      <a href="../blueprint-realty/">Meet the BluePrint team</a>
+    </div>
+    <div class="card impact">
+      <h2>A mortgage that gives back</h2>
+      <p>Movement is an Impact Lender. Impact Lenders guarantee at least 10% of their profits go to lifting up communities. Movement gives nearly 50%.</p>
+      <div class="meter" role="img" aria-label="Nearly 5 out of every 10 dollars of profit go back to communities"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="meter-key">Each block is 10% of Movement's profits.</p>
+      <a href="https://movement.com/impact-lending">How Impact Lending works</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Ready when you are</h2>
+      <p class="lead">Call, text or email Diana with your questions, or start your application online.</p>
+      <div class="actions"><a class="btn btn-red" href="https://easyapp.movement.com/apply/create_profile?userid=10101054">Start my application</a></div>
+    </div>
+    <dl>
+      <div><dt>Phone</dt><dd><a href="tel:+12515081336">(251) 508-1336</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:diana.will@movement.com">diana.will@movement.com</a></dd></div>
+      <div><dt>Office</dt><dd>2 Chase Corporate Dr, Suite 15<br>Hoover, AL 35244</dd></div>
+      <div><dt>Licensed in</dt><dd>Alabama, Florida, Georgia and Tennessee</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span class="eho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M9 13h6M9 16h6"/></svg>Equal Housing Opportunity</span></p>
+    <p>Diana Will, Loan Officer, NMLS #1740691. State licenses AL-71617, FL-LO58908, GA-1740691, TN-1740691. Movement Mortgage, LLC, NMLS ID #39179, 8024 Calvin Hall Road, Indian Land, SC 29707. For licensing information, visit <a href="https://www.nmlsconsumeraccess.org/">nmlsconsumeraccess.org</a>. Additional information at <a href="https://movement.com/legal">movement.com/legal</a>.</p>
+    <p>This is not a loan commitment. Interest rates and products are subject to change without notice and may or may not be available at the time of loan commitment or lock-in. Borrowers must qualify at closing for all benefits.</p>
+    <p>Sample website by <a href="../">JC Web Design</a>. Not an official Movement Mortgage page.</p>
+  </div>
+</footer>
+</body>
+</html>
