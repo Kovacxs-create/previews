@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JC Web Design | Websites for local businesses</title>
-<meta name="description" content="Fast, phone-friendly websites, logos, and business cards for local businesses in Middle Tennessee and the Birmingham area. Free sample first.">
+<meta name="description" content="Fast, phone-friendly websites, logos, and business cards for any local business in Middle Tennessee and the Birmingham area. Start with a $20 custom sample that counts toward your site.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/brand/jc-64.png" type="image/png">
 <link rel="apple-touch-icon" href="img/brand/jc-180.png">
@@ -33,11 +33,16 @@
   section { padding-block: 104px; }
   .intro { color: var(--muted); max-width: 52ch; margin: 16px 0 0; }
 
-  .btn { display: inline-flex; align-items: center; font: inherit; font-weight: 750; font-size: 17px; line-height: 1; padding: 16px 24px; border-radius: 999px; background: var(--signal); color: var(--ink); text-decoration: none; border: 2px solid var(--signal); transition: background-color .15s ease; }
+  .btn { display: inline-flex; align-items: center; font: inherit; font-weight: 750; font-size: 17px; line-height: 1; padding: 16px 24px; border-radius: 999px; background: var(--signal); color: var(--ink); text-decoration: none; border: 2px solid var(--signal); transition: background-color .15s ease, color .15s ease; }
   .btn:hover { background: color-mix(in oklab, var(--signal) 82%, #000); border-color: transparent; }
+  .btn.alt { background: transparent; border-color: var(--ink); }
+  .btn.alt:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
-  header .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: 22px; }
-  .name { font-weight: 800; font-size: 20px; letter-spacing: -.02em; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: 16px; }
+  .name { font-weight: 800; font-size: 20px; letter-spacing: -.02em; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+  header nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+  .phones h3 a, .featured h3 a { display: inline-block; padding-block: 7px; margin-block: -7px; } /* 44px tap area, same layout */
   .name img { border-radius: 8px; flex: none; }
   @media (max-width: 560px) { .name { font-size: 17px; gap: 8px; } .name img { width: 28px; height: 28px; } }
   header nav { display: flex; gap: 28px; font-size: 16px; font-weight: 600; }
@@ -47,7 +52,8 @@
   .hero { padding-block: 56px 0; }
   .hero h1 { font-size: clamp(44px, 7.4vw, 96px); font-weight: 850; line-height: .95; letter-spacing: -.04em; max-width: 12ch; }
   .hero .intro { font-size: 21px; margin-top: 28px; }
-  .hero .btn { margin-top: 36px; }
+  .hero .offer { font-size: 19px; font-weight: 650; max-width: 48ch; margin: 14px 0 0; }
+  .hero .ctas { margin-top: 32px; }
   .phones { list-style: none; margin: 72px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; align-items: start; }
   .phones li:nth-child(2) { margin-top: 64px; }
   .phones li:nth-child(3) { margin-top: 128px; }
@@ -58,7 +64,12 @@
   .phones h3 a { text-decoration: none; }
   .phones h3 a:hover { text-decoration: underline; }
   .phones p { margin: 2px 0 0; color: var(--muted); font-size: 16px; }
-  .note { color: var(--muted); font-size: 15px; margin: 48px 0 0; }
+  .note { color: var(--muted); font-size: 15px; margin: 48px 0 0; max-width: 64ch; }
+
+  .who { background: var(--mist); padding-block: 72px; }
+  .who .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 32px 64px; align-items: center; }
+  .kinds { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .kinds li { padding: 8px 16px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 16px; font-weight: 650; line-height: 1.35; }
 
   .featured ol { list-style: none; margin: 56px 0 0; padding: 0; display: grid; gap: 72px; }
   .featured li { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; }
@@ -92,7 +103,8 @@
 
   .how { background: var(--ink); color: #e6eeec; }
   .how h2 { color: #fff; }
-  .how ol { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; counter-reset: s; }
+  .how .intro { color: #e6eeec; }
+  .how ol { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; counter-reset: s; }
   .how li { counter-increment: s; border-top: 2px solid var(--signal); padding-top: 22px; }
   .how li::before { content: counter(s); display: block; font-weight: 850; font-size: 22px; color: var(--signal); margin-bottom: 10px; }
   .how h3 { color: #fff; font-size: 23px; font-weight: 750; margin-bottom: 8px; }
@@ -110,10 +122,13 @@
   .about dd { margin: 6px 0 0; color: var(--muted); font-size: 16px; max-width: 34ch; }
 
   .contact h2 { max-width: 16ch; }
-  .contact .btn { margin-top: 32px; }
-  .mail { color: var(--muted); margin: 16px 0 0; }
+  .mail { color: var(--muted); margin: 16px 0 0; overflow-wrap: anywhere; }
 
-  footer { border-top: 1px solid var(--line); padding-block: 32px; color: var(--muted); font-size: 15px; }
+  footer { border-top: 1px solid var(--line); padding-block: 24px; color: var(--muted); font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 24px; }
+  footer p { margin: 0; }
+  footer .reach { display: flex; flex-wrap: wrap; align-items: center; column-gap: 20px; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; }
 
   @media (max-width: 900px) {
     .featured li, .featured li:nth-child(even) { grid-template-columns: 1fr; gap: 24px; }
@@ -122,7 +137,8 @@
     .brand ul { grid-template-columns: 1fr; max-width: 460px; }
     .services li { grid-template-columns: 1fr auto; }
     .services li p { grid-column: 1 / -1; }
-    .how ol { grid-template-columns: 1fr; gap: 36px; }
+    .how ol { grid-template-columns: repeat(2, 1fr); gap: 36px; }
+    .who .wrap { grid-template-columns: 1fr; }
     .about .wrap { grid-template-columns: 1fr; gap: 40px; }
     .about figure { max-width: 360px; }
   }
@@ -130,6 +146,9 @@
     .wrap { padding-inline: 20px; }
     header nav { display: none; }
     .hero .intro { font-size: 19px; }
+    .hero .offer { font-size: 18px; }
+    .who { padding-block: 56px; }
+    .how ol { grid-template-columns: 1fr; }
     .phones { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; gap: 18px; padding: 0 20px 24px; margin-inline: -20px; scrollbar-width: none; }
     .phones li { scroll-snap-align: center; margin-top: 0 !important; }
     .phones img { border-width: 8px; border-radius: 30px; }
@@ -149,26 +168,39 @@
 <main id="top">
   <section class="hero" id="work">
     <div class="wrap">
-      <h1>Websites built to get local businesses more calls.</h1>
-      <p class="intro">I build fast, phone-friendly websites for trades and small businesses in Middle Tennessee and the Birmingham area, plus the logos, cards, and graphics that go with them. You see a free sample before you pay anything.</p>
-      <a class="btn" href="#contact">Get a free sample</a>
+      <h1>Websites built to bring local businesses more customers.</h1>
+      <p class="intro">I design fast, phone-friendly websites for all kinds of local businesses in Middle Tennessee and the Birmingham area, plus the logos, cards, and graphics that go with them.</p>
+      <p class="offer">It starts with a $20 custom sample, so you see exactly what you're getting. The $20 counts toward your site.</p>
+      <div class="ctas"><a class="btn" href="#contact">Start with a $20 sample</a><a class="btn alt" href="tel:+12515976556">Call 251-597-6556</a></div>
       <ul class="phones"><li><a href="work/hollow-oak/"><img src="img/work/hollow-oak-phone.jpg" alt="Hollow Oak Tree Care website on a phone" width="390" height="844" loading="lazy"></a><h3><a href="work/hollow-oak/">Hollow Oak Tree Care</a></h3><p>Tree Service &#183; Clarksville</p></li><li><a href="work/bright-slate/"><img src="img/work/bright-slate-phone.jpg" alt="Bright Slate Exterior Cleaning website on a phone" width="390" height="844" loading="lazy"></a><h3><a href="work/bright-slate/">Bright Slate Exterior Cleaning</a></h3><p>Pressure Washing &#183; Murfreesboro</p></li><li><a href="work/ridgeline/"><img src="img/work/ridgeline-phone.jpg" alt="Ridgeline Roofing Co. website on a phone" width="390" height="844" loading="lazy"></a><h3><a href="work/ridgeline/">Ridgeline Roofing Co.</a></h3><p>Roofing &amp; Exteriors &#183; Nashville</p></li></ul>
-      <p class="note">These three are sample businesses I made up to show my work. Tap one to open the full site.</p>
+      <p class="note">These three are made-up businesses I created to show my style. They happen to be trades, but I build the same way for a bakery, a salon, a clinic, or any other local business. Tap one to open the full site.</p>
+    </div>
+  </section>
+
+  <section class="who" id="who">
+    <div class="wrap">
+      <div>
+        <h2>Who I build for</h2>
+        <p class="intro">Any local business that wants a good website. Don't see yours on the list? Ask me anyway.</p>
+      </div>
+      <ul class="kinds">
+        <li>Bakeries</li><li>Cafes and restaurants</li><li>Salons and barbershops</li><li>Boutiques</li><li>Studios and photographers</li><li>Clinics</li><li>Pet care</li><li>Auto shops</li><li>Gyms and fitness</li><li>Florists</li><li>Real estate</li><li>Service pros and trades</li>
+      </ul>
     </div>
   </section>
 
   <section class="featured" id="recent">
     <div class="wrap">
       <h2>Samples for real businesses</h2>
-      <p class="intro">Unpaid sample redesigns I built for real businesses to show what I can do. They are not paid client work. Tap one to open the full site.</p>
-      <ol><li><a class="shot" href="blueprint-realty/"><img src="img/work/blueprint-realty-desk.jpg" alt="BluePrint Realty Company website" width="1200" height="750" loading="lazy"></a><div><p class="tag">Sample redesign</p><h3><a href="blueprint-realty/">BluePrint Realty Company</a></h3><p class="kind">Real estate brokerage, Pelham, AL</p><p>Leads with where they sell: a drafted map of Alabama from Huntsville to the Gulf, every town one tap from its listings, and the founder&#x27;s real track record.</p></div></li></ol>
+      <p class="intro">Unpaid sample redesigns I built for real businesses to show what I can do. They are not paid client work, and the businesses did not hire me. Tap one to open the full site.</p>
+      <ol><li><a class="shot" href="blueprint-realty/"><img src="img/work/blueprint-realty-desk.jpg" alt="BluePrint Realty Company website" width="1200" height="750" loading="lazy"></a><div><p class="tag">Unpaid sample redesign</p><h3><a href="blueprint-realty/">BluePrint Realty Company</a></h3><p class="kind">Real estate brokerage, Pelham, AL</p><p>Leads with where they sell: a drafted map of Alabama from Huntsville to the Gulf, every town one tap from its listings, and the founder&#x27;s real track record.</p></div></li></ol>
     </div>
   </section>
 
   <section class="brand">
     <div class="wrap">
       <h2>Business cards and profile pictures</h2>
-      <p class="intro">A matching look everywhere customers see you: the truck, the card in their hand, and your Facebook page. These are for the three made-up sample businesses above.</p>
+      <p class="intro">A matching look everywhere customers see you: the sign, the card in their hand, and your Facebook page. These are for the three made-up sample businesses above.</p>
       <ul><li><div class="cardwrap"><svg class="card" viewBox="0 0 350 200" role="img" aria-label="Business card for Hollow Oak Tree Care"><rect width="350" height="200" rx="8" fill="#1c3f23"/><rect x="0" y="168" width="350" height="32" fill="#2f6b3a"/><g transform="translate(24 24) scale(.9)"><circle cx="24" cy="18" r="13" fill="#fff"/><rect x="21.5" y="26" width="5" height="16" rx="1.5" fill="#fff"/></g><text x="24" y="104" class="cn" fill="#fff" style="font-size:21px">Hollow Oak Tree Care</text><text x="24" y="126" class="ct" fill="#ffffffcc">Tree Service &#183; Clarksville, TN</text><text x="24" y="189" class="cp" fill="#fff">(931) 555-0142</text><text x="326" y="189" class="cp" fill="#fff" text-anchor="end">Free estimates</text></svg></div><svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Profile picture for Hollow Oak Tree Care"><circle cx="60" cy="60" r="60" fill="#2f6b3a"/><g transform="translate(30 28) scale(1.25)"><circle cx="24" cy="18" r="13" fill="#fff"/><rect x="21.5" y="26" width="5" height="16" rx="1.5" fill="#fff"/></g></svg><p>Hollow Oak Tree Care</p></li><li><div class="cardwrap"><svg class="card" viewBox="0 0 350 200" role="img" aria-label="Business card for Bright Slate Exterior Cleaning"><rect width="350" height="200" rx="8" fill="#0a4a50"/><rect x="0" y="168" width="350" height="32" fill="#0e7c86"/><g transform="translate(24 24) scale(.9)"><path d="M24 5C24 5 11 20 11 29a13 13 0 0 0 26 0C37 20 24 5 24 5z" fill="#fff"/></g><text x="24" y="104" class="cn" fill="#fff" style="font-size:16.1px">Bright Slate Exterior Cleaning</text><text x="24" y="126" class="ct" fill="#ffffffcc">Pressure Washing &#183; Murfreesboro, TN</text><text x="24" y="189" class="cp" fill="#fff">(615) 555-0187</text><text x="326" y="189" class="cp" fill="#fff" text-anchor="end">Free estimates</text></svg></div><svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Profile picture for Bright Slate Exterior Cleaning"><circle cx="60" cy="60" r="60" fill="#0e7c86"/><g transform="translate(30 28) scale(1.25)"><path d="M24 5C24 5 11 20 11 29a13 13 0 0 0 26 0C37 20 24 5 24 5z" fill="#fff"/></g></svg><p>Bright Slate Exterior Cleaning</p></li><li><div class="cardwrap"><svg class="card" viewBox="0 0 350 200" role="img" aria-label="Business card for Ridgeline Roofing Co."><rect width="350" height="200" rx="8" fill="#5c1f19"/><rect x="0" y="168" width="350" height="32" fill="#a1352b"/><g transform="translate(24 24) scale(.9)"><path d="M5 25L24 9l19 16" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><rect x="31" y="9" width="5" height="9" fill="#fff"/><path d="M12 27v14h24V27" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></g><text x="24" y="104" class="cn" fill="#fff" style="font-size:21px">Ridgeline Roofing Co.</text><text x="24" y="126" class="ct" fill="#ffffffcc">Roofing &amp; Exteriors &#183; Nashville, TN</text><text x="24" y="189" class="cp" fill="#fff">(615) 555-0113</text><text x="326" y="189" class="cp" fill="#fff" text-anchor="end">Free estimates</text></svg></div><svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Profile picture for Ridgeline Roofing Co."><circle cx="60" cy="60" r="60" fill="#a1352b"/><g transform="translate(30 28) scale(1.25)"><path d="M5 25L24 9l19 16" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><rect x="31" y="9" width="5" height="9" fill="#fff"/><path d="M12 27v14h24V27" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></g></svg><p>Ridgeline Roofing Co.</p></li></ul>
     </div>
   </section>
@@ -176,17 +208,19 @@
   <section class="services" id="services">
     <div class="wrap">
       <h2>What I can make for you</h2>
-      <ul><li><h3>Website</h3><p>A fast, phone-friendly site on your own .com with a quote form that sends new quote requests to your phone. Hosting is $20 a month with your .com and small changes included, or take the files and host it anywhere. Founding price: $100 for my first 3 clients, in exchange for an honest review. You see a free sample first and only pay once you&#x27;re happy with it.</p><span>$250</span></li><li><h3>Google Business Profile</h3><p>Set up or cleaned up: hours, photos, services, and the right category, so you can show up on Google Maps.</p><span>$75</span></li><li><h3>Logo + profile picture</h3><p>A simple mark that reads at tiny sizes, plus versions sized for Facebook, Instagram, and Google.</p><span>$60</span></li><li><h3>Business cards</h3><p>Print-ready front and back, set up for Vistaprint or any local print shop.</p><span>$35</span></li><li><h3>Flyers and door hangers</h3><p>One-page designs for neighborhoods you want to work in, ready to print.</p><span>$35</span></li><li><h3>Social media graphics</h3><p>Five posts in your colors: before-and-after, reviews, seasonal specials.</p><span>$40</span></li><li><h3>3D models and CAD drawings</h3><p>Parts, prototypes, and replacement pieces modeled in SOLIDWORKS by a Certified SOLIDWORKS Associate (CSWA). Files ready for 3D printing or a machine shop, plus printable drawings. Email me a sketch, photo, or measurements.</p><span>Free quote</span></li></ul>
+      <ul><li><h3>Website</h3><p>A fast, phone-friendly site on your own .com, with a contact form that sends customer messages to your phone. It starts with a $20 custom sample, and that $20 counts toward this price. Founding rate: $100 for my first 3 clients only, in exchange for an honest review and permission to show your site here.</p><span>$250</span></li><li><h3>Hosting (optional)</h3><p>Your site on servers I run myself, with your own .com and small changes included. Or take the files and host them anywhere you like.</p><span>$20/month</span></li><li><h3>Google Business Profile setup</h3><p>Set up or cleaned up: hours, photos, services, and the right category, so you can show up on Google Maps.</p><span>$75</span></li><li><h3>Logo + profile picture</h3><p>A simple mark that reads at tiny sizes, plus versions sized for Facebook, Instagram, and Google.</p><span>$60</span></li><li><h3>Business cards</h3><p>Print-ready front and back, set up for Vistaprint or any local print shop.</p><span>$35</span></li><li><h3>Flyers and handouts</h3><p>One-page designs for specials, events, or getting your name out around town, ready to print.</p><span>$35</span></li><li><h3>Social media graphics</h3><p>A pack of five posts in your colors for things like specials, reviews, new arrivals, and holidays.</p><span>$40</span></li><li><h3>3D models and CAD drawings</h3><p>Parts, prototypes, and replacement pieces modeled in SOLIDWORKS by a Certified SOLIDWORKS Associate (CSWA). Files ready for 3D printing or a machine shop, plus printable drawings. Email me a sketch, photo, or measurements.</p><span>Free quote</span></li></ul>
     </div>
   </section>
 
   <section class="how">
     <div class="wrap">
       <h2>How it works</h2>
+      <p class="intro">You see your site before you buy it, and the $20 sample deposit counts toward the price.</p>
       <ol>
-        <li><h3>I make a free sample</h3><p>Using your business name, services, and reviews. No cost and no commitment.</p></li>
-        <li><h3>You tell me what to change</h3><p>Colors, wording, photos from your own jobs. I make the changes.</p></li>
-        <li><h3>It goes live</h3><p>On your own .com. New quote requests come to your phone.</p></li>
+        <li><h3>Tell me about your business</h3><p>Call or email me with your business name and what you do. Put down $20 and I get to work.</p></li>
+        <li><h3>I design your sample</h3><p>A custom sample of your site with your name, your services, and your look, so you see exactly what you're getting.</p></li>
+        <li><h3>You tell me what to change</h3><p>Colors, wording, photos of your own work. I make the changes.</p></li>
+        <li><h3>Your site goes live</h3><p>On your own .com, with customer messages coming to your phone. The full site is $250 ($100 for my first 3 clients), and your $20 is already part of it.</p></li>
       </ol>
     </div>
   </section>
@@ -199,11 +233,11 @@
       </figure>
       <div>
         <h2>Who's building your site</h2>
-        <p class="lede">I'm John Cooper, a mechatronics engineering student at MTSU in Murfreesboro. I grew up in Fairhope and Birmingham, Alabama, and go to school in Middle Tennessee, so I know both areas I work in.</p>
-        <p>Engineering taught me to build things that work, not just things that look good. I'm also a Certified SOLIDWORKS Associate (CSWA), so I can model parts and products in 3D too. I run my own servers at home, which is how I can host a site for $20 a month. Away from websites, I'm on a team building a self-driving robot car for the NRC Autonomous Vehicle Challenge.</p>
+        <p class="lede">I'm John Cooper, a mechatronics engineering student who designs websites for local businesses. I grew up in Alabama, including Birmingham, and now live in Middle Tennessee, so I know both areas I work in.</p>
+        <p>Engineering taught me to build things that work well and hold up. I'm a Certified SOLIDWORKS Associate (CSWA), so I can model parts and products in 3D too. I also run my own servers at home, which is how I can host your site for $20 a month.</p>
         <dl>
           <div><dt>Premium work, fair price</dt><dd>I believe every local business deserves a site as good as the big companies have, without paying top dollar for it.</dd></div>
-          <div><dt>See it before you pay</dt><dd>I build you a free sample first. You only pay once you're happy with it.</dd></div>
+          <div><dt>See it before you buy</dt><dd>For $20 I design a sample of your site first. If you go ahead with the full site, that $20 counts toward it.</dd></div>
           <div><dt>You deal with me</dt><dd>No call center and no account manager. The person who built your site is the one who answers.</dd></div>
           <div><dt>Hosting if you want it</dt><dd>I can host your site on servers I run myself and keep an eye on it for you. Or take the files and host it anywhere you like.</dd></div>
         </dl>
@@ -214,11 +248,11 @@
   <section class="contact" id="contact">
     <div class="wrap">
       <h2>Want to see what your site could look like?</h2>
-      <p class="intro">Send me your business name and I'll make you a free sample.</p>
-      <a class="btn" href="mailto:johncooperwill06@gmail.com?subject=Free%20sample">Email me for a free sample</a><p class="mail">johncooperwill06@gmail.com</p>
+      <p class="intro">Tell me your business name and what you do. For $20 I'll design a custom sample of your site, and that $20 counts toward the full build.</p>
+      <div class="ctas"><a class="btn" href="tel:+12515976556">Call 251-597-6556</a><a class="btn alt" href="mailto:johncooperwill06@gmail.com?subject=Sample%20for%20my%20business">Email me</a></div><p class="mail">John Cooper &middot; 251-597-6556 &middot; johncooperwill06@gmail.com</p>
     </div>
   </section>
 </main>
-<footer><div class="wrap">JC Web Design &middot; Middle Tennessee and the Birmingham area</div></footer>
+<footer><div class="wrap"><p>JC Web Design &middot; Middle Tennessee and the Birmingham area</p><p class="reach"><span>John Cooper</span><a href="tel:+12515976556">251-597-6556</a><a href="mailto:johncooperwill06@gmail.com?subject=Sample%20for%20my%20business">johncooperwill06@gmail.com</a></p></div></footer>
 </body>
 </html>
